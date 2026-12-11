@@ -1,1 +1,1 @@
-# yso.pni
+# COM-FSM-Student-Life
