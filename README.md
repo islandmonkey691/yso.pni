@@ -21,3 +21,6 @@ The YSO administrator area uses Supabase Auth and the `yso` schema. Keep adminis
 
 ## Design
 The public pages and admin workspace use a YSO identity with the COM-FSM Student Life management system's blue-and-white visual language, responsive navigation, and accessible layouts.
+
+
+Cloudflare Pages production publishing is enabled for commits to `main`; preview deployments remain disabled.
