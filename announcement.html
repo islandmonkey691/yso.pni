@@ -6,6 +6,7 @@
 </style></head><body><header><a href="index.html">YAP STUDENT ORGANIZATION</a></header><main class="wrap"><a class="back" href="updates.html">← Back to Announcements</a><article class="article" id="article"><div class="type">YSO Update</div><h1>Loading…</h1></article></main><footer>Yap Student Organization · College of Micronesia–FSM</footer>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
+import {createReactionControl,photoReactionKey} from "/assets/reactions.js";
 const db=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const root=document.getElementById("article"),id=new URLSearchParams(location.search).get("id"),labels={announcement:"Announcement",article:"Article",news:"News"};
 try{
@@ -18,6 +19,7 @@ try{
  const meta=document.createElement("div");meta.className="meta";const date=data.published_at||data.event_start;meta.textContent=[date?new Date(date).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"",data.location||""].filter(Boolean).join(" · ");
  root.append(type,title,meta);
  if(data.image_url){const img=document.createElement("img");img.className="cover";img.src=data.image_url;img.alt=data.title;root.append(img)}
+ root.append(createReactionControl(data.image_url?photoReactionKey(data.image_url):"content:"+id));
  if(data.summary){const summary=document.createElement("p");summary.className="summary";summary.textContent=data.summary;root.append(summary)}
  const body=document.createElement("div");body.className="body";body.textContent=data.body||"";
  if(data.body)root.append(body);
