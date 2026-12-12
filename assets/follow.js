@@ -41,9 +41,11 @@ section.innerHTML = `
     <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
   </div>`;
 
+const followSlot = document.getElementById("follow-yso-slot");
 const footer = document.querySelector("footer");
 const homeContent = document.querySelector(".hero .content");
-if (footer) footer.before(section);
+if (followSlot) followSlot.append(section);
+else if (footer) footer.before(section);
 else if (homeContent) homeContent.append(section);
 else document.body.append(section);
 
