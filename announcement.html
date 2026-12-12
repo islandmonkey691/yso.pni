@@ -6,7 +6,18 @@
 </style></head><body><header><a href="index.html">YAP STUDENT ORGANIZATION</a></header><main class="wrap"><a class="back" href="updates.html">← Back to Announcements</a><article class="article" id="article"><div class="type">YSO Update</div><h1>Loading…</h1></article></main><footer>Yap Student Organization · College of Micronesia–FSM</footer>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import {createReactionControl,photoReactionKey,createShareControl} from "/assets/reactions.js";
+let reactionTools;
+try {
+  reactionTools = await import("/assets/reactions.js");
+} catch (error) {
+  console.warn("YSO reactions/share controls unavailable; showing content anyway:", error);
+  reactionTools = {
+    createReactionControl: () => document.createElement("span"),
+    photoReactionKey: value => "photo:" + String(value || ""),
+    createShareControl: () => document.createElement("span")
+  };
+}
+const { createReactionControl, photoReactionKey, createShareControl } = reactionTools;
 const db=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const root=document.getElementById("article"),id=new URLSearchParams(location.search).get("id"),labels={announcement:"Announcement",article:"Article",news:"News"};
 try{
