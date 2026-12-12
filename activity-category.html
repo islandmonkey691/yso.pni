@@ -178,6 +178,19 @@ img,video,iframe{max-width:100%}
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { createReactionControl, photoReactionKey, createShareControl } from "/assets/reactions.js";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+const banner=document.querySelector(".category-hero");
+try{
+ const {data:bannerPhotos,error:bannerError}=await ysoClient.from("gallery").select("image_url").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(bannerError)throw bannerError;
+ const images=(bannerPhotos||[]).map(photo=>photo.image_url).filter(Boolean);
+ if(banner&&images.length){
+  let current=0;
+  const setBanner=()=>{banner.style.backgroundImage='linear-gradient(90deg,rgba(3,24,42,.76),rgba(3,31,51,.46)),url("'+images[current].replace(/"/g,"%22")+'")';banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
+  setBanner();
+  if(images.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{current=(current+1)%images.length;setBanner()},5500);
+ }
+}catch(error){console.error("YSO activity banner slideshow:",error);}
+
 const categories={"community-service":{"number":"01","tag":"SERVICE","title":"Community service & projects","description":"Discover YSO volunteer projects, campus clean-ups, community beautification, event support, and service to our local community."},"cultural-performances":{"number":"02","tag":"CULTURE","title":"Cultural performances & celebrations","description":"Discover activities celebrating Yapese heritage through traditional dance, cultural demonstrations, language, storytelling, food, and island-style celebrations."},"college-events":{"number":"03","tag":"CAMPUS","title":"College events & student activities","description":"Discover YSO participation in college programs, campus events, student engagement, and activities that build COM-FSM community."},"meetings-gatherings":{"number":"04","tag":"CONNECT","title":"Meetings & member gatherings","description":"Discover member meetings, planning sessions, gatherings, and opportunities to connect with the YSO community."}};
 const params=new URLSearchParams(window.location.search);
 const category=params.get('category')||'';
