@@ -183,6 +183,7 @@ img,video,iframe{max-width:100%}
 <div class="updates" id="announcementList"><div class="empty">Loading announcements and articles…</div></div>
 </div></section></main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer><script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+import { createReactionControl, photoReactionKey } from "/assets/reactions.js";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const target=document.getElementById("announcementList");
 const label={announcement:"Announcement",article:"Article",news:"News"};
@@ -196,10 +197,11 @@ try{
   const title=document.createElement("h3");title.textContent=item.title;
   const desc=document.createElement("p");desc.textContent=item.summary||item.body||"";
   const link=document.createElement("a");link.className="btn";link.href="announcement.html?id="+encodeURIComponent(item.id);link.textContent="Read full description →";link.style.marginTop="16px";
-  if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.append(top,img,title,desc,link)}else card.append(top,title,desc,link);
+  const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):"content:"+item.id);
+  if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.append(top,img,title,desc,reaction,link)}else card.append(top,title,desc,reaction,link);
   card.tabIndex=0;card.setAttribute("aria-label","Read "+item.title);
   card.addEventListener("click",e=>{if(e.target.closest("a"))return;location.href=link.href});
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.href=link.href}});
+  card.addEventListener("keydown",e=>{if(e.target!==card)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();location.href=link.href}});
   card.style.cursor="pointer";target.append(card);
  });
  if(!(data||[]).length)target.innerHTML='<div class="empty"><strong>No updates yet</strong>New announcements, articles, and news will appear here when published.</div>';
