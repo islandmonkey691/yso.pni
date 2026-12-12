@@ -51,6 +51,7 @@ try{
     .from("gallery")
     .select("image_url")
     .eq("is_published",true)
+    .eq("is_highlight",true)
     .order("sort_order",{ascending:true})
     .order("created_at",{ascending:false});
 
