@@ -183,7 +183,18 @@ img,video,iframe{max-width:100%}
 <div class="updates" id="announcementList"><div class="empty">Loading announcements and articles…</div></div>
 </div></section></main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer><script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import { createReactionControl, photoReactionKey, createShareControl } from "/assets/reactions.js";
+let reactionTools;
+try {
+  reactionTools = await import("/assets/reactions.js");
+} catch (error) {
+  console.warn("YSO reactions/share controls unavailable; showing content anyway:", error);
+  reactionTools = {
+    createReactionControl: () => document.createElement("span"),
+    photoReactionKey: value => "photo:" + String(value || ""),
+    createShareControl: () => document.createElement("span")
+  };
+}
+const { createReactionControl, photoReactionKey, createShareControl } = reactionTools;
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const target=document.getElementById("announcementList");
 const label={announcement:"Announcement",article:"Article",news:"News"};
