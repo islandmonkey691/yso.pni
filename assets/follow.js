@@ -86,9 +86,16 @@ form?.addEventListener("submit", async (event) => {
       status.style.color = "#ffe7a6";
     } else if (error) throw error;
     else {
-      status.textContent = "Thank you for following YSO! Your email has been added.";
-      status.style.color = "#d9ffe9";
       form.reset();
+      const { data: welcome, error: welcomeError } = await yso.functions.invoke("yso-welcome-email", { body: { email } });
+      if (welcomeError || !welcome?.success) {
+        console.warn("YSO welcome email was not confirmed:", welcomeError || welcome);
+        status.textContent = "Thank you for following YSO! Your subscription is saved. Your welcome email may take a little longer.";
+        status.style.color = "#ffe7a6";
+      } else {
+        status.textContent = "Thank you for following YSO! Your welcome email is on its way.";
+        status.style.color = "#d9ffe9";
+      }
     }
   } catch (error) {
     console.error("YSO follow signup:", error);
