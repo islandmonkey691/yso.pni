@@ -8,19 +8,22 @@ const yso = createClient(
 
 const styles = document.createElement("style");
 styles.textContent = `
-.yso-follow{background:linear-gradient(125deg,#082d49,#126da7 68%,#238b86);color:#fff;padding:30px 22px;margin:28px auto;border-radius:20px;width:min(1160px,92%);box-shadow:0 14px 36px #082d4920}
-.yso-follow-inner{max-width:780px;margin:auto;text-align:center}
-.yso-follow h2{color:#fff;margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.2rem)}
-.yso-follow p{color:#e7f3ff;margin:0 auto 18px;line-height:1.55}
-.yso-follow form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.yso-follow input[type=email]{flex:1 1 250px;min-width:0;max-width:420px;min-height:48px;border:1px solid #ffffff80;border-radius:999px;padding:12px 17px;font:inherit;color:#183b56;background:#fff}
-.yso-follow button{min-height:48px;border:0;border-radius:999px;padding:12px 22px;background:#e7c879;color:#082d49;font:inherit;font-weight:850;cursor:pointer}
+/* Compact Follow YSO signup centered inside the footer */
+footer .foot{display:grid;grid-template-columns:1fr minmax(280px,1.15fr) 1fr;align-items:center;gap:24px}
+.yso-follow{background:transparent;color:#fff;padding:0;margin:0;width:100%;max-width:440px;justify-self:center;box-shadow:none;border:0;border-radius:0}
+.yso-follow-inner{max-width:440px;margin:auto;text-align:center}
+.yso-follow h2{color:#fff;margin:0 0 4px;font-size:1.08rem;line-height:1.25}
+.yso-follow p{color:#c8dce8;margin:0 auto 9px;font-size:.78rem;line-height:1.4}
+.yso-follow form{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.yso-follow input[type=email]{flex:1 1 150px;min-width:0;max-width:250px;min-height:36px;border:1px solid #ffffff65;border-radius:7px;padding:7px 10px;font:inherit;font-size:.82rem;color:#183b56;background:#fff}
+.yso-follow button{min-height:36px;border:0;border-radius:7px;padding:7px 13px;background:#e7c879;color:#082d49;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
 .yso-follow button:disabled{opacity:.65;cursor:wait}
-.yso-follow .follow-consent{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font-size:.82rem;color:#e7f3ff}
-.yso-follow .follow-consent input{width:16px;height:16px}
-.yso-follow .follow-status{min-height:1.5em;margin:12px 0 0;font-size:.9rem}
+.yso-follow .follow-consent{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;font-size:.7rem;color:#c8dce8}
+.yso-follow .follow-consent input{width:13px;height:13px;margin:0}
+.yso-follow .follow-status{min-height:1.2em;margin:5px 0 0;font-size:.72rem}
 .yso-follow .follow-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-@media(max-width:560px){.yso-follow{padding:25px 17px;margin:20px auto}.yso-follow form{flex-direction:column}.yso-follow input[type=email],.yso-follow button{width:100%;max-width:none}}
+@media(max-width:760px){footer .foot{display:flex;flex-direction:column;align-items:stretch;gap:18px}.yso-follow{order:2;max-width:100%}.yso-follow form{max-width:440px;margin:auto}}
+@media(max-width:420px){.yso-follow form{flex-direction:column;align-items:stretch}.yso-follow input[type=email],.yso-follow button{width:100%;max-width:none}}
 `;
 document.head.append(styles);
 
@@ -41,11 +44,13 @@ section.innerHTML = `
     <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
   </div>`;
 
-const followSlot = document.getElementById("follow-yso-slot");
 const footer = document.querySelector("footer");
+const footerContent = footer?.querySelector(".foot");
 const homeContent = document.querySelector(".hero .content");
-if (followSlot) followSlot.append(section);
-else if (footer) footer.before(section);
+if (footerContent) {
+  const footerChildren = [...footerContent.children];
+  footerContent.insertBefore(section, footerChildren[1] || null);
+} else if (footer) footer.append(section);
 else if (homeContent) homeContent.append(section);
 else document.body.append(section);
 
