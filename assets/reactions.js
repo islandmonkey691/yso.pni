@@ -39,7 +39,12 @@ style.textContent = `
 .yso-reaction button.is-reacted{background:#e4f2fb;border-color:#126da7;color:#082d49}
 .yso-reaction button:disabled{opacity:.6;cursor:wait;transform:none}
 .yso-reaction .yso-reaction-count{font-variant-numeric:tabular-nums;min-width:1ch}
-`;
+.yso-post-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+.yso-post-actions .yso-reaction{margin-top:0}
+.yso-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 13px;border:1px solid #cbddea;border-radius:999px;background:#fff;color:#244a65;font:700 .86rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.yso-share:hover{background:#e7f3ff;border-color:#8fb9d4;transform:translateY(-1px)}
+.yso-share:focus-visible{outline:3px solid #75c8f4;outline-offset:2px}
+
 document.head.append(style);
 
 const pendingLoads = new Map();
@@ -157,6 +162,40 @@ export function createReactionControl(targetKey) {
   });
   control.append(button);
   loadState(targetKey);
+  return control;
+}
+
+export function createShareControl({ title = "Yap Student Organization", text = "", url = location.href } = {}) {
+  const control = document.createElement("div");
+  control.className = "yso-post-actions";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "yso-share";
+  button.innerHTML = '<span aria-hidden="true">↗</span><span>Share</span>';
+  button.setAttribute("aria-label", "Share " + title);
+  button.addEventListener("click", async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const shareUrl = new URL(url, location.href).href;
+    const payload = { title, text: text || title, url: shareUrl };
+    try {
+      if (navigator.share) {
+        await navigator.share(payload);
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        button.querySelector("span:last-child").textContent = "Link copied!";
+        window.setTimeout(() => { button.querySelector("span:last-child").textContent = "Share"; }, 2200);
+      } else {
+        window.prompt("Copy this link to share:", shareUrl);
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        console.error("YSO share:", error);
+        try { window.prompt("Copy this link to share:", shareUrl); } catch {}
+      }
+    }
+  });
+  control.append(button);
   return control;
 }
 
