@@ -6,16 +6,13 @@ const yso = createClient(
   { db: { schema: "yso" } }
 );
 
-// Keep the signup with the Events page's existing Follow YSO button,
-// rather than adding a second Follow Us control to the site footer.
+// Show the email signup directly inside the Events page's Stay connected section.
+// No duplicate Follow YSO CTA is needed; the form's Submit button remains.
 const host = document.querySelector(".join-card");
-const trigger = host?.querySelector('a[href="#follow-yso"]');
-if (!host || !trigger) {
-  // No footer signup is injected on other pages.
-} else {
+if (host) {
   const styles = document.createElement("style");
   styles.textContent = `
-    #follow-yso{display:none;margin-top:16px;padding:14px;background:#f2f8fd;border:1px solid #d8eaf7;border-radius:12px}
+    #follow-yso{display:block;margin-top:16px;padding:14px;background:#f2f8fd;border:1px solid #d8eaf7;border-radius:12px}
     #follow-yso.is-open{display:block}
     #follow-yso form{display:grid;gap:9px;max-width:420px}
     #follow-yso input[type=email]{width:100%;min-height:42px;border:1px solid #b9d1df;border-radius:8px;padding:9px 11px;font:inherit;font-size:16px;background:#fff;color:#183b56}
@@ -42,17 +39,6 @@ if (!host || !trigger) {
     <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
   `;
   host.append(panel);
-
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    const open = !panel.classList.contains("is-open");
-    panel.classList.toggle("is-open", open);
-    trigger.setAttribute("aria-expanded", String(open));
-    if (open) {
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      panel.querySelector('input[type="email"]')?.focus({ preventScroll: true });
-    }
-  });
 
   const form = panel.querySelector("#ysoFollowForm");
   form.addEventListener("submit", async (event) => {
