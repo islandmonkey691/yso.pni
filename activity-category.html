@@ -207,7 +207,7 @@ else{
     if(item.summary){const summary=document.createElement('p');summary.className='activity-summary';summary.textContent=item.summary;copy.append(summary)}
     if(item.body){const body=document.createElement('p');body.textContent=item.body;copy.append(body)}
     const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):'activity:'+item.slug);
-    const share=createShareControl({title:item.title||'YSO activity',text:item.summary||item.body||item.title||'YSO activity',url:location.origin+location.pathname+'?category='+encodeURIComponent(category)+'#'+encodeURIComponent(item.slug||'')});
+    const share=createShareControl({title:item.title||'YSO activity',url:location.origin+location.pathname+'?category='+encodeURIComponent(category)+'#'+encodeURIComponent(item.slug||''),imageUrl:item.image_url||''});
     copy.append(reaction,share);
     article.append(copy);return article;
    });
