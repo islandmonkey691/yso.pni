@@ -245,4 +245,4 @@ try{
 <script>
 (()=>{const button=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");if(!button||!nav)return;const close=()=>{nav.classList.remove("open");button.setAttribute("aria-expanded","false");button.querySelector(".menu-icon").textContent="☰"};button.addEventListener("click",()=>{const open=!nav.classList.contains("open");nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));button.querySelector(".menu-icon").textContent=open?"✕":"☰"});nav.addEventListener("click",e=>{if(e.target.closest("a"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});window.addEventListener("resize",()=>{if(window.innerWidth>760)close()})})();
 </script>
-</body></html>
+<script type="module" src="/assets/follow.js"></script>\n</body></html>
