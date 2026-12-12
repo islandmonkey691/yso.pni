@@ -97,11 +97,29 @@ button,a{-webkit-tap-highlight-color:transparent}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="leadership.html">Leadership</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="updates"><div class="wrap">
 <div class="section-head"><div class="kicker">News &amp; announcements</div><h2>What's happening with YSO.</h2><p>Updates and notices from the organization will be shared here.</p></div>
-<div class="updates"><article class="update"><div class="update-top"><span class="dot"></span> Organization update</div><h3>Welcome to the YSO website</h3><p>This is the online home for YSO news, activities, opportunities, and important announcements. Check back for updates.</p></article>
-<div class="empty"><strong>More announcements coming soon</strong>Official notices will be posted here when they are confirmed by the YSO team.</div></div>
+<div class="updates" id="announcementList"><div class="empty">Loading announcements and articles…</div></div>
 </div></section></main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer><script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
-const target=document.querySelector(".updates");if(target){try{const {data,error}=await ysoClient.from("content").select("title,summary,body,image_url,published_at").eq("content_type","news").eq("status","published").order("published_at",{ascending:false});if(error)throw error;(data||[]).forEach(item=>{const card=document.createElement("article");card.className="update";const top=document.createElement("div");top.className="update-top";top.textContent="YSO announcement";const title=document.createElement("h3");title.textContent=item.title;const desc=document.createElement("p");desc.textContent=item.summary||item.body||"";card.append(top,title,desc);if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.insertBefore(img,title)}target.append(card);});}catch(e){console.error("YSO announcements:",e)}}
+const target=document.getElementById("announcementList");
+const label={announcement:"Announcement",article:"Article",news:"News"};
+try{
+ const {data,error}=await ysoClient.from("content").select("id,content_type,title,summary,body,image_url,published_at,event_start,location").in("content_type",["announcement","article","news"]).eq("status","published").order("published_at",{ascending:false});
+ if(error)throw error;
+ target.replaceChildren();
+ (data||[]).forEach(item=>{
+  const card=document.createElement("article");card.className="update";
+  const top=document.createElement("div");top.className="update-top";top.innerHTML='<span class="dot"></span> '+(label[item.content_type]||"YSO update");
+  const title=document.createElement("h3");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.summary||item.body||"";
+  const link=document.createElement("a");link.className="btn";link.href="announcement.html?id="+encodeURIComponent(item.id);link.textContent="Read full description →";link.style.marginTop="16px";
+  if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.append(top,img,title,desc,link)}else card.append(top,title,desc,link);
+  card.tabIndex=0;card.setAttribute("aria-label","Read "+item.title);
+  card.addEventListener("click",e=>{if(e.target.closest("a"))return;location.href=link.href});
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.href=link.href}});
+  card.style.cursor="pointer";target.append(card);
+ });
+ if(!(data||[]).length)target.innerHTML='<div class="empty"><strong>No updates yet</strong>New announcements, articles, and news will appear here when published.</div>';
+}catch(e){console.error("YSO announcements:",e);target.innerHTML='<div class="empty">Announcements could not be loaded right now. Please check again later.</div>'}
 </script>
 </body></html>
