@@ -209,7 +209,7 @@ try{
   const desc=document.createElement("p");desc.textContent=item.summary||item.body||"";
   const link=document.createElement("a");link.className="btn";link.href="announcement.html?id="+encodeURIComponent(item.id);link.textContent="Read full description →";link.style.marginTop="16px";
   const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):"content:"+item.id);
-  const share=createShareControl({title:item.title,text:item.summary||item.body||item.title,url:"announcement.html?id="+encodeURIComponent(item.id)});
+  const share=createShareControl({title:item.title,url:"announcement.html?id="+encodeURIComponent(item.id),imageUrl:item.image_url||""});
   if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.append(top,img,title,desc,reaction,share,link)}else card.append(top,title,desc,reaction,share,link);
   card.tabIndex=0;card.setAttribute("aria-label","Read "+item.title);
   card.addEventListener("click",e=>{if(e.target.closest("a"))return;location.href=link.href});
