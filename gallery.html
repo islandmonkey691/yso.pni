@@ -133,17 +133,26 @@ img,video,iframe{max-width:100%}
 <section id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">Our memories</div><h2>Growing together, one moment at a time.</h2><p>Browse photos shared by the Yap Student Organization.</p></div><div id="publicGallery" class="gallery-grid"><div class="empty">Gallery photos will appear here.</div></div></div></section></main>
 <footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import {createReactionControl,photoReactionKey,createShareControl} from "/assets/reactions.js";
+let reactionTools;
+try {
+  reactionTools = await import("/assets/reactions.js");
+} catch (error) {
+  console.warn("YSO reactions/share controls unavailable; showing content anyway:", error);
+  reactionTools = {
+    createReactionControl: () => document.createElement("span"),
+    photoReactionKey: value => "photo:" + String(value || ""),
+    createShareControl: () => document.createElement("span")
+  };
+}
+const { createReactionControl, photoReactionKey, createShareControl } = reactionTools;
 const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const grid=document.getElementById("publicGallery");
 function makeCard(photo){const card=document.createElement("article"),img=document.createElement("img"),copy=document.createElement("div"),heading=document.createElement("h3"),description=document.createElement("p");img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";copy.className="gallery-copy";heading.textContent=photo.caption||"YSO community moment";description.textContent=photo.alt_text||"A moment from the Yap Student Organization’s activities, culture, and community.";copy.append(heading,description,createReactionControl(photoReactionKey(photo.image_url)),createShareControl({title:photo.caption||"YSO community photo",text:photo.alt_text||photo.caption||"A moment from the Yap Student Organization",url:photo.image_url}));card.append(img,copy);return card}
 try{
- const [galleryResult,activityResult]=await Promise.all([
-  client.from("gallery").select("image_url,caption,alt_text,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false}),
-  client.from("content").select("title,summary,image_url,published_at,event_start,slug").eq("content_type","event").eq("status","published").not("image_url","is",null).order("published_at",{ascending:false,nullsFirst:false})
- ]);
+ const galleryResult=await client.from("gallery").select("image_url,caption,alt_text,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(galleryResult.error)throw galleryResult.error;
- if(activityResult.error)throw activityResult.error;
+ const activityResult=await client.from("content").select("title,summary,image_url,published_at,event_start,slug").eq("content_type","event").eq("status","published").not("image_url","is",null).order("published_at",{ascending:false,nullsFirst:false});
+ if(activityResult.error)console.warn("YSO activity photos could not be loaded; showing gallery photos:",activityResult.error);
  const existing=galleryResult.data||[];
  const activities=(activityResult.data||[]).filter(item=>(item.slug||"").startsWith("activity-")).map(item=>({image_url:item.image_url,caption:item.title||"YSO activity",alt_text:item.summary||"Published YSO activity photo",created_at:item.published_at||item.event_start,sort_order:-1}));
  const all=[...activities,...existing].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
