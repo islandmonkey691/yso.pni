@@ -166,7 +166,7 @@ export function createReactionControl(targetKey) {
   return control;
 }
 
-export function createShareControl({ title = "Yap Student Organization", text = "", url = location.href } = {}) {
+export function createShareControl({ title = "Yap Student Organization", url = location.href, imageUrl = "" } = {}) {
   const control = document.createElement("div");
   control.className = "yso-post-actions";
   const button = document.createElement("button");
@@ -178,9 +178,22 @@ export function createShareControl({ title = "Yap Student Organization", text = 
     event.preventDefault();
     event.stopPropagation();
     const shareUrl = new URL(url, location.href).href;
-    const payload = { title, text: text || title, url: shareUrl };
     try {
       if (navigator.share) {
+        let payload = { url: shareUrl };
+        if (imageUrl && navigator.canShare && navigator.canShare({ files: [new File([""], "photo.jpg", { type: "image/jpeg" })] })) {
+          try {
+            const response = await fetch(imageUrl, { mode: "cors" });
+            if (response.ok) {
+              const blob = await response.blob();
+              const extension = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+              const photo = new File([blob], "yso-photo." + extension, { type: blob.type || "image/jpeg" });
+              if (navigator.canShare({ files: [photo] })) payload = { url: shareUrl, files: [photo] };
+            }
+          } catch (imageError) {
+            console.warn("YSO share photo unavailable; sharing the page link:", imageError);
+          }
+        }
         await navigator.share(payload);
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareUrl);
@@ -199,7 +212,6 @@ export function createShareControl({ title = "Yap Student Organization", text = 
   control.append(button);
   return control;
 }
-
 window.addEventListener("storage", event => {
   if (event.key !== "yso_reaction_sync" || !event.newValue) return;
   try {
