@@ -1,37 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082d49"><meta name="description" content="Yap Student Organization — Connect, Lead, Serve."><title>Yap Student Organization | YSO</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d49">
+<meta name="description" content="Mogethin — Yap Student Organization highlights, culture, and community.">
+<title>MOGETHIN | Yap Student Organization</title>
 <style>
 :root{--navy:#082d49;--blue:#126da7;--gold:#e7c879;--paper:#f2f8fd;--ink:#183b56}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#082d49;color:white;padding:15px 0}.wrap{width:min(1100px,92%);margin:auto}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:850;letter-spacing:.04em}.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:.85rem}.brand small{display:block;color:#cfe6f5;font-size:.68rem;letter-spacing:.15em;margin-top:3px}
-.hero{min-height:calc(100vh - 80px);position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;color:white;background:linear-gradient(120deg,#082d49,#126da7 65%,#238b86);padding:70px 0}.banner{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.03);transition:opacity 1.4s ease,transform 7s ease}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#082d49;color:white;padding:15px 0}
+.wrap{width:min(1100px,92%);margin:auto}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:850;letter-spacing:.04em}
+.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:.85rem}
+.brand small{display:block;color:#cfe6f5;font-size:.68rem;letter-spacing:.15em;margin-top:3px}
+.hero{min-height:calc(100vh - 80px);min-height:clamp(540px,calc(100svh - 80px),900px);position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;color:white;background:linear-gradient(120deg,#082d49,#126da7 65%,#238b86);padding:70px 0}
+.banner{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 7s ease}
 .banner.active{opacity:1;transform:scale(1)}
-.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,24,43,.76),rgba(4,35,57,.48),rgba(4,24,43,.62));z-index:1}
-.content{z-index:2}.content{position:relative;max-width:800px}.eyebrow{color:var(--gold);font-size:.78rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}.hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.05em;margin:22px 0}.hero p{max-width:650px;margin:0 auto;color:#eaf5fc;font-size:1.15rem}.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--gold);color:#173a48;text-decoration:none;font-weight:850}.btn.secondary{background:transparent;border:1px solid #ffffff9c;color:white}.note{margin-top:38px;color:#d8eaf7;font-size:.82rem;letter-spacing:.12em}footer{background:#0b2938;color:#d8e8e5;text-align:center;padding:18px;font-size:.85rem}footer a{color:var(--gold);text-decoration:none;margin-left:14px}
-@media(max-width:600px){.hero{min-height:calc(100vh - 78px);padding:55px 0}.hero h1{font-size:clamp(2.8rem,13vw,4rem)}.hero p{font-size:1rem}.actions{flex-direction:column;align-items:stretch;max-width:300px;margin:28px auto 0}}
-</style></head><body>
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,24,43,.48),rgba(4,35,57,.34),rgba(4,24,43,.48));z-index:1}
+.content{position:relative;z-index:2;width:min(1100px,92%);margin:auto}
+.eyebrow{color:var(--gold);font-size:.78rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+.hero h1{font-size:clamp(4rem,12vw,9rem);line-height:.95;letter-spacing:.025em;margin:20px 0;text-shadow:0 4px 24px rgba(0,0,0,.28)}
+footer{background:#0b2938;color:#d8e8e5;text-align:center;padding:18px;font-size:.85rem}
+@media(max-width:600px){.hero{min-height:calc(100svh - 78px);padding:55px 0}.hero h1{font-size:clamp(3.4rem,17vw,6rem)}.eyebrow{font-size:.68rem;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.banner{transition:none;transform:none}}
+</style>
+</head>
+<body>
 <header><div class="wrap"><a class="brand" href="index.html"><span class="mark">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header>
-<main class="hero"><div class="banner active" id="heroBannerA" aria-hidden="true"></div><div class="banner" id="heroBannerB" aria-hidden="true"></div><div class="wrap content"><div class="eyebrow">College of Micronesia–FSM · Yap Student Organization</div><h1>One community.<br>Many voices.<br>A brighter future.</h1><p>Welcome to the Yap Student Organization. A community built on connection, leadership, culture, and service.</p><div class="actions"><a class="btn" href="discover.html">Discover YSO <span aria-hidden="true">→</span></a></div><div class="note">LEAD TODAY. SHAPE TOMORROW.</div></div></main>
-<footer>Yap Student Organization (YSO) · <a href="discover.html">Explore YSO</a></footer>
+<main class="hero" aria-label="Mogethin — YSO photo highlights">
+  <div class="banner active" id="heroBannerA" aria-hidden="true"></div>
+  <div class="banner" id="heroBannerB" aria-hidden="true"></div>
+  <div class="content">
+    <div class="eyebrow">Yap Student Organization · College of Micronesia–FSM</div>
+    <h1>MOGETHIN</h1>
+  </div>
+</main>
+<footer>Yap Student Organization (YSO)</footer>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
-const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+const client=createClient(
+  "https://jreplsddaliwvrebkdwc.supabase.co",
+  "sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",
+  {db:{schema:"yso"}}
+);
+
 try{
- const {data,error}=await client.from("gallery").select("image_url").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
- if(error) throw error;
- const photos=(data||[]).map(x=>x.image_url).filter(Boolean);
- if(photos.length){
-  let i=0,showA=true;
-  const a=document.getElementById("heroBannerA"),b=document.getElementById("heroBannerB");
-  a.style.backgroundImage='url("'+photos[0]+'")';
-  if(photos.length>1)setInterval(()=>{
-   i=(i+1)%photos.length;
-   const incoming=showA?b:a, outgoing=showA?a:b;
-   incoming.style.backgroundImage='url("'+photos[i]+'")';
-   incoming.classList.add("active");
-   outgoing.classList.remove("active");
-   showA=!showA;
-  },5000);
- }
-}catch(e){console.error("YSO background slideshow:",e)}
-</script></body></html>
+  const {data,error}=await client
+    .from("gallery")
+    .select("image_url")
+    .eq("is_published",true)
+    .order("sort_order",{ascending:true})
+    .order("created_at",{ascending:false});
+
+  if(error) throw error;
+
+  const photos=(data||[]).map(photo=>photo.image_url).filter(Boolean);
+  if(photos.length){
+    let index=0;
+    let showA=true;
+    const bannerA=document.getElementById("heroBannerA");
+    const bannerB=document.getElementById("heroBannerB");
+
+    bannerA.style.backgroundImage='url("'+photos[0]+'")';
+
+    if(photos.length>1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      window.setInterval(()=>{
+        index=(index+1)%photos.length;
+        const incoming=showA?bannerB:bannerA;
+        const outgoing=showA?bannerA:bannerB;
+        incoming.style.backgroundImage='url("'+photos[index]+'")';
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
+        showA=!showA;
+      },5500);
+    }
+  }
+}catch(error){
+  console.error("YSO published photo highlights:",error);
+}
+</script>
+</body>
+</html>
