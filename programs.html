@@ -94,8 +94,76 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav a{flex:0 0 auto;white-space:nowrap}
 .nav .nav-join{margin:0!important;text-align:center}
 @media(max-width:680px){.top{align-items:center;gap:5px}.nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;top:auto!important;left:auto!important;right:auto!important;max-height:none!important;overflow-x:auto!important;padding:8px 0 12px!important}.nav a{display:inline-flex!important;min-height:40px!important;padding:7px 0!important;border:0!important;font-size:.88rem!important}.nav .nav-join{padding:8px 14px!important;min-height:40px!important}}
+
+/* Phone-first navigation and layout correction */
+header{position:sticky;top:0;z-index:100}
+.top{position:relative;display:flex;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px}
+.menu-btn{display:none!important;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #ffffff70;border-radius:10px;color:#fff;padding:9px 12px;font-size:.9rem;font-weight:800}
+.menu-btn .menu-icon{font-size:1.2rem;line-height:1}
+.nav{display:flex!important;position:static!important;width:auto!important;max-width:none!important;overflow:visible!important;white-space:normal!important;flex-wrap:wrap!important;align-items:center;gap:clamp(10px,1.5vw,20px);padding:0!important}
+.nav a{flex:0 0 auto;white-space:nowrap}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .top{min-height:66px;gap:10px}
+  .brand{min-width:0;max-width:calc(100% - 92px);font-size:.78rem;letter-spacing:.02em;gap:8px}
+  .brand-logo,.mark{width:39px;height:39px;flex:0 0 39px}
+  .brand span{min-width:0}
+  .brand small{font-size:.57rem;letter-spacing:.1em;white-space:normal}
+  .menu-btn{display:inline-flex!important;min-width:78px;min-height:44px;flex:0 0 auto;cursor:pointer}
+  .nav{display:none!important;position:absolute!important;top:100%;left:-16px;right:-16px;width:auto!important;max-width:none!important;max-height:calc(100dvh - 66px);overflow-y:auto!important;overflow-x:hidden!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;padding:10px 18px 18px!important;background:#082d49;box-shadow:0 14px 24px #061d2d40;border-top:1px solid #ffffff20}
+  .nav.open{display:flex!important}
+  .nav a{display:flex!important;align-items:center;min-height:46px;padding:10px 4px!important;border-bottom:1px solid #ffffff20;font-size:.95rem!important;white-space:normal}
+  .nav .nav-join{justify-content:center;margin-top:10px!important;min-height:46px}
+  .hero{padding:54px 0 58px}
+  .hero h1{font-size:clamp(2.25rem,10vw,3.8rem);overflow-wrap:anywhere}
+  .hero p{font-size:1rem;line-height:1.6}
+  section{padding:46px 0}
+  .section-head{margin-bottom:22px}
+  .about-grid,.join-grid,.faq,.updates,.events{grid-template-columns:minmax(0,1fr)!important}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  .card,.update,.join-card{padding:18px}
+  .leaders{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .leader{padding:15px 9px}
+  .avatar{width:58px;height:58px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .gallery-grid img{height:clamp(125px,38vw,190px)!important;object-fit:cover}
+  .gallery-copy{padding:12px}
+  .gallery-copy h3{font-size:.98rem}
+  .gallery-copy p{font-size:.84rem}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+  .stat{padding:10px 7px}
+  .stat b{font-size:1rem}
+  .stat span{font-size:.68rem}
+  .event{gap:10px;padding:14px}
+  .event-date{flex-basis:48px;height:58px}
+  .contact-band{padding:22px;gap:16px;align-items:flex-start;flex-direction:column}
+  .contact-band .btn,.actions .btn{min-height:46px}
+  .contact-band .btn{width:100%}
+  .foot{flex-direction:column;gap:12px}
+  .discover-banner{min-height:calc(100svh - 66px)}
+  .discover-caption{width:calc(100% - 40px);padding:48px 0 92px}
+  .discover-caption h1{font-size:clamp(2.2rem,10vw,3.8rem);overflow-wrap:anywhere}
+  .discover-caption p{font-size:1rem}
+  .discover-arrow{width:40px;height:40px}
+  table{display:block;max-width:100%;overflow-x:auto}
+  input,select,textarea{max-width:100%;font-size:16px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .brand{font-size:.7rem}
+  .brand small{font-size:.52rem;letter-spacing:.08em}
+  .brand-logo,.mark{width:35px;height:35px;flex-basis:35px}
+  .cards{grid-template-columns:minmax(0,1fr)!important}
+  .gallery-grid{grid-template-columns:minmax(0,1fr)!important}
+  .gallery-grid img{height:210px!important}
+  .stats{grid-template-columns:minmax(0,1fr)!important}
+  .actions{flex-direction:column;align-items:stretch}
+  .actions .btn{width:100%}
+}
+img,video,iframe{max-width:100%}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-</head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="leadership.html">Leadership</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="programs" class="soft"><div class="wrap">
+</head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="leadership.html">Leadership</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="programs" class="soft"><div class="wrap">
 <div class="section-head"><div class="kicker">What we do</div><h2>Make your student experience count.</h2><p>YSO activities are shaped by student ideas and the interests of our members.</p></div>
 <div class="cards">
 <article class="card"><div class="icon">🤝</div><h3>Community &amp; Service</h3><p>Work together on volunteer opportunities, outreach, and projects that support others.</p><span class="pill">GIVE BACK</span></article>
@@ -108,5 +176,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const target=document.querySelector("#programs .cards");if(target){try{const {data,error}=await ysoClient.from("content").select("title,summary,body,image_url").eq("content_type","program").eq("status","published").order("sort_order");if(error)throw error;(data||[]).forEach(item=>{const card=document.createElement("article");card.className="card";if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;height:170px;object-fit:cover;border-radius:12px";card.append(img)}const title=document.createElement("h3"),desc=document.createElement("p");title.textContent=item.title;desc.textContent=item.summary||item.body||"";card.append(title,desc);target.append(card)});}catch(e){console.error("YSO programs:",e)}}
+</script>
+<script>
+(()=>{const button=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");if(!button||!nav)return;const close=()=>{nav.classList.remove("open");button.setAttribute("aria-expanded","false");button.querySelector(".menu-icon").textContent="☰"};button.addEventListener("click",()=>{const open=!nav.classList.contains("open");nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));button.querySelector(".menu-icon").textContent=open?"✕":"☰"});nav.addEventListener("click",e=>{if(e.target.closest("a"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});window.addEventListener("resize",()=>{if(window.innerWidth>760)close()})})();
 </script>
 </body></html>
