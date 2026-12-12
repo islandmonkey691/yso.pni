@@ -147,6 +147,19 @@ try {
 const { createReactionControl, photoReactionKey, createShareControl } = reactionTools;
 const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const grid=document.getElementById("publicGallery");
+const banner=document.querySelector(".hero");
+try{
+ const {data:bannerPhotos,error:bannerError}=await client.from("gallery").select("image_url").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(bannerError)throw bannerError;
+ const images=(bannerPhotos||[]).map(photo=>photo.image_url).filter(Boolean);
+ if(banner&&images.length){
+  let current=0;
+  const setBanner=()=>{banner.style.backgroundImage='linear-gradient(90deg,rgba(3,24,42,.72),rgba(3,31,51,.42)),url("'+images[current].replace(/"/g,"%22")+'")';banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
+  setBanner();
+  if(images.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{current=(current+1)%images.length;setBanner()},5500);
+ }
+}catch(error){console.error("YSO gallery banner slideshow:",error);}
+
 function makeCard(photo){const card=document.createElement("article"),img=document.createElement("img"),copy=document.createElement("div"),heading=document.createElement("h3"),description=document.createElement("p");img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";copy.className="gallery-copy";heading.textContent=photo.caption||"YSO community moment";description.textContent=photo.alt_text||"A moment from the Yap Student Organization’s activities, culture, and community.";copy.append(heading,description,createReactionControl(photoReactionKey(photo.image_url)),createShareControl({title:photo.caption||"YSO community photo",url:"gallery.html",imageUrl:photo.image_url}));card.append(img,copy);return card}
 try{
  const galleryResult=await client.from("gallery").select("image_url,caption,alt_text,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
