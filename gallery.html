@@ -95,8 +95,25 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav a{flex:0 0 auto;white-space:nowrap}
 .nav .nav-join{margin:0!important;text-align:center}
 @media(max-width:680px){.top{align-items:center;gap:5px}.nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;top:auto!important;left:auto!important;right:auto!important;max-height:none!important;overflow-x:auto!important;padding:8px 0 12px!important}.nav a{display:inline-flex!important;min-height:40px!important;padding:7px 0!important;border:0!important;font-size:.88rem!important}.nav .nav-join{padding:8px 14px!important;min-height:40px!important}}
+
+/* Phone-first navigation and layout correction */
+header{position:sticky;top:0;z-index:100}
+.top{position:relative;display:flex;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px}
+.menu-btn{display:none!important;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #ffffff70;border-radius:10px;color:#fff;padding:9px 12px;font-size:.9rem;font-weight:800}
+.menu-btn .menu-icon{font-size:1.2rem;line-height:1}
+.nav{display:flex!important;position:static!important;width:auto!important;max-width:none!important;overflow:visible!important;white-space:normal!important;flex-wrap:wrap!important;align-items:center;gap:clamp(10px,1.5vw,20px);padding:0!important}
+.nav a{flex:0 0 auto;white-space:nowrap}
+@media(max-width:760px){
+.wrap{width:calc(100% - 32px)}.top{min-height:66px;gap:10px}.brand{min-width:0;max-width:calc(100% - 92px);font-size:.78rem;letter-spacing:.02em;gap:8px}.brand-logo,.mark{width:39px;height:39px;flex:0 0 39px}.brand span{min-width:0}.brand small{font-size:.57rem;letter-spacing:.1em;white-space:normal}
+.menu-btn{display:inline-flex!important;min-width:78px;min-height:44px;flex:0 0 auto;cursor:pointer}
+.nav{display:none!important;position:absolute!important;top:100%;left:-16px;right:-16px;width:auto!important;max-width:none!important;max-height:calc(100dvh - 66px);overflow-y:auto!important;overflow-x:hidden!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;padding:10px 18px 18px!important;background:#082d49;box-shadow:0 14px 24px #061d2d40;border-top:1px solid #ffffff20}.nav.open{display:flex!important}.nav a{display:flex!important;align-items:center;min-height:46px;padding:10px 4px!important;border-bottom:1px solid #ffffff20;font-size:.95rem!important;white-space:normal}
+.hero{padding:54px 0 58px}section{padding:46px 0}.section-head{margin-bottom:22px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.gallery-grid img{height:clamp(125px,38vw,190px)!important}.gallery-copy{padding:12px}.gallery-copy h3{font-size:.98rem}.gallery-copy p{font-size:.84rem}.foot{flex-direction:column;gap:12px}
+}
+@media(max-width:420px){.wrap{width:calc(100% - 26px)}.brand{font-size:.7rem}.brand small{font-size:.52rem}.gallery-grid{grid-template-columns:minmax(0,1fr)!important}.gallery-grid img{height:210px!important}}
+img,video,iframe{max-width:100%}
+
 </style></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html" aria-current="page">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html" aria-current="page">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header>
 <main id="main"><section class="hero"><div class="wrap hero-content"><div class="eyebrow">Moments together</div><h1>YSO Photo Gallery</h1><p>Snapshots of our activities, culture, service, and community.</p></div></section>
 <section id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">Our memories</div><h2>Growing together, one moment at a time.</h2><p>Browse photos shared by the Yap Student Organization.</p></div><div id="publicGallery" class="gallery-grid"><div class="empty">Gallery photos will appear here.</div></div></div></section></main>
 <footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
@@ -117,4 +134,4 @@ try{
  grid.replaceChildren();all.forEach(photo=>grid.append(makeCard(photo)));
  if(!all.length)grid.innerHTML='<div class="empty">New YSO photos will be shared here soon.</div>';
 }catch(error){console.error("YSO gallery:",error);grid.innerHTML='<div class="empty">Gallery photos could not be loaded right now. Please check back soon.</div>';}
-</script></body></html>
+</script><script>(()=>{const button=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");if(!button||!nav)return;const close=()=>{nav.classList.remove("open");button.setAttribute("aria-expanded","false");button.querySelector(".menu-icon").textContent="☰"};button.addEventListener("click",()=>{const open=!nav.classList.contains("open");nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));button.querySelector(".menu-icon").textContent=open?"✕":"☰"});nav.addEventListener("click",e=>{if(e.target.closest("a"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});window.addEventListener("resize",()=>{if(window.innerWidth>760)close()})})();</script></body></html>
