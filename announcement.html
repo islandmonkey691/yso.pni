@@ -31,7 +31,7 @@ try{
  root.append(type,title,meta);
  if(data.image_url){const img=document.createElement("img");img.className="cover";img.src=data.image_url;img.alt=data.title;root.append(img)}
  root.append(createReactionControl(data.image_url?photoReactionKey(data.image_url):"content:"+id));
- root.append(createShareControl({title:data.title,text:data.summary||data.body||data.title,url:location.href}));
+ root.append(createShareControl({title:data.title,url:location.href,imageUrl:data.image_url||""}));
  if(data.summary){const summary=document.createElement("p");summary.className="summary";summary.textContent=data.summary;root.append(summary)}
  const body=document.createElement("div");body.className="body";body.textContent=data.body||"";
  if(data.body)root.append(body);
