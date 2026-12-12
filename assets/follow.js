@@ -8,22 +8,23 @@ const yso = createClient(
 
 const styles = document.createElement("style");
 styles.textContent = `
-/* Compact Follow YSO signup centered inside the footer */
-footer .foot{display:grid;grid-template-columns:1fr minmax(280px,1.15fr) 1fr;align-items:center;gap:24px}
-.yso-follow{background:transparent;color:#fff;padding:0;margin:0;width:100%;max-width:440px;justify-self:center;box-shadow:none;border:0;border-radius:0}
-.yso-follow-inner{max-width:440px;margin:auto;text-align:center}
-.yso-follow h2{color:#fff;margin:0 0 4px;font-size:1.08rem;line-height:1.25}
-.yso-follow p{color:#c8dce8;margin:0 auto 9px;font-size:.78rem;line-height:1.4}
-.yso-follow form{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
-.yso-follow input[type=email]{flex:1 1 150px;min-width:0;max-width:250px;min-height:36px;border:1px solid #ffffff65;border-radius:7px;padding:7px 10px;font:inherit;font-size:.82rem;color:#183b56;background:#fff}
-.yso-follow button{min-height:36px;border:0;border-radius:7px;padding:7px 13px;background:#e7c879;color:#082d49;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
+footer .foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.yso-follow{position:relative;background:transparent;color:#fff;padding:0;margin:0;width:auto;max-width:100%;justify-self:center}
+.yso-follow-inner{max-width:320px;margin:auto;text-align:center}
+.yso-follow h2{color:#fff;margin:0 0 5px;font-size:1rem;line-height:1.25}
+.yso-follow p{color:#c8dce8;margin:0 auto 8px;font-size:.76rem;line-height:1.4}
+.yso-follow .follow-toggle{min-height:38px;border:0;border-radius:999px;padding:8px 18px;background:#e7c879;color:#082d49;font:inherit;font-size:.84rem;font-weight:850;cursor:pointer;white-space:nowrap}
+.yso-follow .follow-panel{display:none;margin-top:10px;width:min(300px,82vw);padding:12px;background:#123d59;border:1px solid #ffffff35;border-radius:12px;text-align:left;box-shadow:0 10px 24px #0003}
+.yso-follow .follow-panel.is-open{display:block}
+.yso-follow form{display:grid;gap:8px}
+.yso-follow input[type=email]{width:100%;min-width:0;min-height:38px;border:1px solid #ffffff65;border-radius:7px;padding:8px 10px;font:inherit;font-size:.84rem;color:#183b56;background:#fff}
+.yso-follow .follow-submit{min-height:36px;border:0;border-radius:7px;padding:7px 13px;background:#e7c879;color:#082d49;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}
 .yso-follow button:disabled{opacity:.65;cursor:wait}
-.yso-follow .follow-consent{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;font-size:.7rem;color:#c8dce8}
-.yso-follow .follow-consent input{width:13px;height:13px;margin:0}
-.yso-follow .follow-status{min-height:1.2em;margin:5px 0 0;font-size:.72rem}
+.yso-follow .follow-consent{display:flex;justify-content:flex-start;align-items:center;gap:6px;width:100%;font-size:.7rem;color:#e0edf5;line-height:1.35}
+.yso-follow .follow-consent input{width:13px;height:13px;margin:0;flex:0 0 auto}
+.yso-follow .follow-status{min-height:1.2em;margin:7px 0 0;font-size:.72rem;color:#d9ffe9}
 .yso-follow .follow-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-@media(max-width:760px){footer .foot{display:flex;flex-direction:column;align-items:stretch;gap:18px}.yso-follow{order:2;max-width:100%}.yso-follow form{max-width:440px;margin:auto}}
-@media(max-width:420px){.yso-follow form{flex-direction:column;align-items:stretch}.yso-follow input[type=email],.yso-follow button{width:100%;max-width:none}}
+@media(max-width:760px){footer .foot{display:flex;flex-direction:column;align-items:center;gap:18px}.yso-follow{order:2}.yso-follow .follow-panel{margin-left:auto;margin-right:auto}}
 `;
 document.head.append(styles);
 
@@ -33,15 +34,18 @@ section.id = "follow-yso";
 section.setAttribute("aria-labelledby", "follow-yso-title");
 section.innerHTML = `
   <div class="yso-follow-inner">
-    <h2 id="follow-yso-title">Stay connected. Follow YSO.</h2>
-    <p>Get YSO announcements, upcoming activities, and community updates delivered to your email.</p>
-    <form id="ysoFollowForm">
-      <label class="follow-honey" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <input type="email" name="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required maxlength="254">
-      <label class="follow-consent"><input type="checkbox" name="consent" required> I agree to receive YSO email updates.</label>
-      <button type="submit">Follow YSO</button>
-    </form>
-    <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
+    <h2 id="follow-yso-title">Stay connected with YSO</h2>
+    <p>Get announcements and community updates by email.</p>
+    <button class="follow-toggle" id="ysoFollowToggle" type="button" aria-expanded="false" aria-controls="ysoFollowPanel">Follow Us</button>
+    <div class="follow-panel" id="ysoFollowPanel">
+      <form id="ysoFollowForm">
+        <label class="follow-honey" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" autocomplete="email" placeholder="Enter your email address" aria-label="Email address" required maxlength="254">
+        <label class="follow-consent"><input type="checkbox" name="consent" required> I agree to receive YSO email updates.</label>
+        <button class="follow-submit" type="submit">Submit</button>
+      </form>
+      <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
+    </div>
   </div>`;
 
 const footer = document.querySelector("footer");
@@ -53,6 +57,16 @@ if (footerContent) {
 } else if (footer) footer.append(section);
 else if (homeContent) homeContent.append(section);
 else document.body.append(section);
+
+const toggle = document.getElementById("ysoFollowToggle");
+const panel = document.getElementById("ysoFollowPanel");
+toggle?.addEventListener("click", () => {
+  const open = !panel.classList.contains("is-open");
+  panel.classList.toggle("is-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "Close" : "Follow Us";
+  if (open) panel.querySelector('input[type="email"]')?.focus();
+});
 
 const form = document.getElementById("ysoFollowForm");
 form?.addEventListener("submit", async (event) => {
@@ -82,6 +96,6 @@ form?.addEventListener("submit", async (event) => {
     status.style.color = "#ffe0e0";
   } finally {
     button.disabled = false;
-    button.textContent = "Follow YSO";
+    button.textContent = "Submit";
   }
 });
