@@ -183,23 +183,27 @@ header{position:sticky;top:0;z-index:100}
 }
 img,video,iframe{max-width:100%}
 
+
+/* Compact horizontal menu row beneath Explore YSO highlights */
+.explore-menu-strip{padding:15px 0;background:#fff;border-bottom:1px solid var(--line)}
+.explore-menu-links{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.2vw,30px);overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:4px 0}
+.explore-menu-links a{flex:0 0 auto;color:var(--navy);text-decoration:none;font-size:.9rem;font-weight:750;padding:7px 0;border-bottom:2px solid transparent}
+.explore-menu-links a:hover,.explore-menu-links a:focus-visible,.explore-menu-links a[aria-current=page]{color:var(--ocean);border-bottom-color:var(--sand)}
+@media(max-width:760px){.explore-menu-strip{padding:10px 0}.explore-menu-links{justify-content:flex-start;gap:22px}.explore-menu-links a{font-size:.88rem}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="YSO seal"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section class="discover-banner" id="highlights" aria-label="YSO featured highlights"><div class="discover-slides" id="discoverSlides"><div class="discover-slide is-active"><div class="discover-caption"><span class="kicker">Yap Student Organization</span><h1>YSO Highlights</h1><p>Featured photos and stories from our community will appear here.</p></div></div></div><button class="discover-arrow prev" id="discoverPrev" type="button" aria-label="Previous highlight">‹</button><button class="discover-arrow next" id="discoverNext" type="button" aria-label="Next highlight">›</button><div class="discover-dots" id="discoverDots"></div></section>
-<section class="soft" id="explore-menus" aria-labelledby="explore-menus-title">
+<section class="explore-menu-strip" id="explore-menus" aria-label="Explore YSO menus">
   <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Explore more</span>
-      <h2 id="explore-menus-title">Explore YSO</h2>
-      <p>Find your way around YSO — discover our activities, updates, people, and ways to connect.</p>
-    </div>
-    <div class="cards">
-      <a class="card" href="events.html" style="text-decoration:none"><div class="icon" aria-hidden="true">🎉</div><h3>Activities</h3><p>See the events, programs, and activities bringing our student community together.</p><span class="pill">Explore activities →</span></a>
-      <a class="card" href="updates.html" style="text-decoration:none"><div class="icon" aria-hidden="true">📢</div><h3>Announcements</h3><p>Stay up to date with YSO news, notices, and important information.</p><span class="pill">Read announcements →</span></a>
-      <a class="card" href="gallery.html" style="text-decoration:none"><div class="icon" aria-hidden="true">📸</div><h3>Gallery</h3><p>Look back on memorable moments, events, and achievements from YSO.</p><span class="pill">View gallery →</span></a>
-      <a class="card" href="leadership.html" style="text-decoration:none"><div class="icon" aria-hidden="true">🤝</div><h3>Leadership</h3><p>Meet the student leaders serving and representing the YSO community.</p><span class="pill">Meet our leaders →</span></a>
-      <a class="card" href="about.html" style="text-decoration:none"><div class="icon" aria-hidden="true">🌊</div><h3>About YSO</h3><p>Learn about our organization, purpose, values, and commitment to students.</p><span class="pill">Learn about us →</span></a>
-      <a class="card" href="contact.html" style="text-decoration:none"><div class="icon" aria-hidden="true">✉️</div><h3>Contact</h3><p>Connect with the Yap Student Organization and reach out to our team.</p><span class="pill">Get in touch →</span></a>
-    </div>
+    <nav class="explore-menu-links" aria-label="Explore YSO navigation">
+      <a href="index.html">Home</a>
+      <a href="discover.html" aria-current="page">Explore YSO</a>
+      <a href="events.html">Activities</a>
+      <a href="updates.html">Announcements</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="leadership.html">Leadership</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About Us</a>
+    </nav>
   </div>
 </section>
 </main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
