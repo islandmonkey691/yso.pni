@@ -13,7 +13,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-
 header{background:#082d49;color:white;padding:15px 0}
 .wrap{width:min(1100px,92%);margin:auto}
 .brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:850;letter-spacing:.04em}
-.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:.85rem}
+.mark{width:58px;height:58px;display:block;object-fit:contain;border:0;border-radius:50%;flex:0 0 auto}
 .brand small{display:block;color:#cfe6f5;font-size:.68rem;letter-spacing:.15em;margin-top:3px}
 .hero{min-height:calc(100vh - 80px);min-height:clamp(540px,calc(100svh - 80px),900px);position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;color:white;background:linear-gradient(120deg,#082d49,#126da7 65%,#238b86);padding:70px 0}
 .banner{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 7s ease}
@@ -28,7 +28,7 @@ footer{background:#0b2938;color:#d8e8e5;text-align:center;padding:18px;font-size
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html"><span class="mark">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html"><img class="mark" src="/assets/yso-logo.svg" alt="Yap Student Organization seal"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header>
 <main class="hero" aria-label="Mogethin — YSO photo highlights">
   <div class="banner active" id="heroBannerA" aria-hidden="true"></div>
   <div class="banner" id="heroBannerB" aria-hidden="true"></div>
