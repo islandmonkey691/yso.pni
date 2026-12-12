@@ -44,6 +44,7 @@ style.textContent = `
 .yso-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 13px;border:1px solid #cbddea;border-radius:999px;background:#fff;color:#244a65;font:700 .86rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
 .yso-share:hover{background:#e7f3ff;border-color:#8fb9d4;transform:translateY(-1px)}
 .yso-share:focus-visible{outline:3px solid #75c8f4;outline-offset:2px}
+`;
 
 document.head.append(style);
 
