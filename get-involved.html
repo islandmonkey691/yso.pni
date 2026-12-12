@@ -10,4 +10,19 @@ header,footer{background:var(--navy);color:white}header{padding:18px 0}header a,
 <section class="wrap cards"><article class="card"><h2>Email YSO</h2><p>Send a message directly to the Yap Student Organization.</p><a class="btn" href="mailto:yso@comfsm.edu.fm">Email YSO <span aria-hidden="true">→</span></a></article>
 <article class="card"><h2>Visit our Facebook Page</h2><p>Follow YSO on Facebook for community news, activities, and updates.</p><a class="btn" href="https://www.facebook.com/share/g/1Fk1U88S2K/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Visit YSO on Facebook <span aria-hidden="true">→</span></a></article></section></main>
 <footer><div class="wrap"><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div></footer>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
+const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+try{
+ const {data,error}=await client.from("gallery").select("image_url").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(error)throw error;
+ const images=(data||[]).map(photo=>photo.image_url).filter(Boolean),banner=document.querySelector(".hero");
+ if(banner&&images.length){
+  let current=0;
+  const setBanner=()=>{banner.style.backgroundImage='linear-gradient(90deg,rgba(3,24,42,.76),rgba(3,31,51,.46)),url("'+images[current].replace(/"/g,"%22")+'")';banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
+  setBanner();
+  if(images.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{current=(current+1)%images.length;setBanner()},5500);
+ }
+}catch(error){console.error("YSO Get Involved banner slideshow:",error);}
+</script>
 </body></html>
