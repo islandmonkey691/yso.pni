@@ -15,12 +15,12 @@ body{background:#082d49;color:#fff}
 .slide.active{opacity:1;transform:scale(1)}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,24,42,.62),rgba(3,31,51,.34),rgba(3,24,42,.62));z-index:1}
 .content{position:relative;z-index:2;width:min(900px,100%);margin:auto;text-shadow:0 3px 22px rgba(0,0,0,.25)}
-.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#f0d38a}
+.hero-logo{display:block;width:min(190px,42vw);height:auto;margin:0 auto 24px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.22))}\n.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#f0d38a}
 h1{font-size:clamp(3.7rem,11vw,8rem);line-height:.95;letter-spacing:.015em;margin:20px 0 16px}
 p{font-size:clamp(1rem,2.1vw,1.3rem);line-height:1.6;max-width:700px;margin:0 auto;color:#f0f7fc}
 .button{display:inline-flex;align-items:center;justify-content:center;margin-top:32px;padding:15px 28px;border-radius:999px;background:#e7c879;color:#082d49;text-decoration:none;font-weight:850;text-shadow:none;box-shadow:0 8px 25px #031a2b55;transition:transform .2s ease,filter .2s ease}
 .button:hover{transform:translateY(-2px);filter:brightness(1.05)}
-@media(max-width:600px){.hero{padding:28px 20px}h1{font-size:clamp(3.2rem,16vw,5.5rem)}.eyebrow{font-size:.68rem;letter-spacing:.13em}.button{width:min(100%,260px);min-height:50px}}
+@media(max-width:600px){.hero-logo{width:min(150px,40vw);margin-bottom:20px}.hero{padding:28px 20px}h1{font-size:clamp(3.2rem,16vw,5.5rem)}.eyebrow{font-size:.68rem;letter-spacing:.13em}.button{width:min(100%,260px);min-height:50px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.button{transition:none}}
 </style>
 </head>
@@ -31,7 +31,7 @@ p{font-size:clamp(1rem,2.1vw,1.3rem);line-height:1.6;max-width:700px;margin:0 au
 <div class="slide" id="homeSlideB" aria-hidden="true"></div>
 <div class="shade" aria-hidden="true"></div>
 <div class="content">
-<div class="eyebrow">Yap Student Organization · College of Micronesia–FSM</div>
+<img class="hero-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization seal"><div class="eyebrow">Yap Student Organization · College of Micronesia–FSM</div>
 <h1>MOGETHIN!</h1>
 <p>Welcome to the Yap Student Organization — a community that brings us together through culture, friendship, leadership, and service.</p>
 <a class="button" href="/discover.html">Explore YSO <span aria-hidden="true">&nbsp;→</span></a>
