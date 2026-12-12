@@ -1,3 +1,4 @@
+# Public YSO website: allow search engines to crawl public pages.
 User-agent: *
 Allow: /
 
