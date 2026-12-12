@@ -144,7 +144,46 @@ button,a{-webkit-tap-highlight-color:transparent}
 <a class="btn" href="join.html">Explore membership <span aria-hidden="true">→</span></a>
 </div></div></section>
 </main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
-<script type="module">\nimport { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";\nconst ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});\ntry{const {data:photos,error}=await ysoClient.from("gallery").select("image_url,caption,alt_text").eq("is_published",true).order("sort_order").order("created_at",{ascending:false});if(error)throw error;if(photos?.length){const hero=document.getElementById("heroBanner");let slide=0;const setSlide=()=>{hero.style.backgroundImage=`linear-gradient(115deg,#082d49aa,#126da755),url("${photos[slide].image_url}")`;};setSlide();if(photos.length>1)setInterval(()=>{slide=(slide+1)%photos.length;setSlide();},5500);const grid=document.getElementById("publicGallery");grid.replaceChildren();photos.forEach(photo=>{const figure=document.createElement("figure"),img=document.createElement("img"),caption=document.createElement("figcaption");img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";caption.textContent=photo.caption||"YSO community moment";figure.append(img,caption);grid.append(figure);});}}catch(error){console.error("YSO public gallery:",error)}
-try{const {data:settings,error}=await ysoClient.from("site_settings").select("setting_key,setting_value");if(error)throw error;const map=Object.fromEntries((settings||[]).map(x=>[x.setting_key,x.setting_value]));const home=map.home||{};const heading=document.querySelector(".hero h1"),intro=document.querySelector(".hero-content>p"),tagline=document.querySelector(".hero-note"),aboutIntro=document.querySelector("#about .section-head p");if(home.headline&&heading){heading.textContent=home.headline;heading.style.whiteSpace="pre-line"}if(home.intro&&intro)intro.textContent=home.intro;if(home.tagline&&tagline)tagline.textContent=home.tagline;if(map.about?.text&&aboutIntro)aboutIntro.textContent=map.about.text;const email=map.contact?.email;if(email)document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{link.href="mailto:"+email;link.textContent=email;});}catch(error){console.error("YSO site settings:",error)}
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
+const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+try{
+ const [{data:photos,error:galleryError},{data:highlights,error:highlightError}]=await Promise.all([
+  ysoClient.from("gallery").select("image_url,caption,alt_text").eq("is_published",true).order("sort_order").order("created_at",{ascending:false}),
+  ysoClient.from("gallery").select("image_url").eq("is_published",true).eq("is_highlight",true).order("sort_order").order("created_at",{ascending:false})
+ ]);
+ if(galleryError)throw galleryError;
+ if(highlightError)throw highlightError;
+ const hero=document.getElementById("heroBanner");
+ const featured=(highlights||[]).map(x=>x.image_url).filter(Boolean);
+ if(hero&&featured.length){
+  let slide=0;
+  const setSlide=()=>{hero.style.backgroundImage='linear-gradient(115deg,#082d49aa,#126da755),url("'+featured[slide]+'")'};
+  setSlide();
+  if(featured.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{slide=(slide+1)%featured.length;setSlide()},5500);
+ }
+ const grid=document.getElementById("publicGallery");
+ if(grid){
+  grid.replaceChildren();
+  (photos||[]).forEach(photo=>{
+   const figure=document.createElement("figure"),img=document.createElement("img"),caption=document.createElement("figcaption");
+   img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";
+   caption.textContent=photo.caption||"YSO community moment";figure.append(img,caption);grid.append(figure);
+  });
+ }
+}catch(error){console.error("YSO Explore page photos:",error)}
+try{
+ const {data:settings,error}=await ysoClient.from("site_settings").select("setting_key,setting_value");
+ if(error)throw error;
+ const map=Object.fromEntries((settings||[]).map(x=>[x.setting_key,x.setting_value]));
+ const home=map.home||{};
+ const heading=document.querySelector(".hero h1"),intro=document.querySelector(".hero-content>p"),tagline=document.querySelector(".hero-note"),aboutIntro=document.querySelector("#about .section-head p");
+ if(home.headline&&heading){heading.textContent=home.headline;heading.style.whiteSpace="pre-line"}
+ if(home.intro&&intro)intro.textContent=home.intro;
+ if(home.tagline&&tagline)tagline.textContent=home.tagline;
+ if(map.about?.text&&aboutIntro)aboutIntro.textContent=map.about.text;
+ const email=map.contact?.email;
+ if(email)document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{link.href="mailto:"+email;link.textContent=email});
+}catch(error){console.error("YSO site settings:",error)}
 </script>
 </body></html>
