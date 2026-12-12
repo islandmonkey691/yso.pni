@@ -213,7 +213,7 @@ const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publ
 try{
  const [{data:photos,error:galleryError},{data:highlights,error:highlightError}]=await Promise.all([
   ysoClient.from("gallery").select("image_url,caption,alt_text").eq("is_published",true).order("sort_order").order("created_at",{ascending:false}),
-  ysoClient.from("gallery").select("image_url,caption,alt_text").eq("is_published",true).eq("is_highlight",true).order("sort_order").order("created_at",{ascending:false})
+  ysoClient.from("gallery").select("image_url,caption,alt_text").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order").order("created_at",{ascending:false})
  ]);
  if(galleryError)throw galleryError;
  if(highlightError)throw highlightError;
