@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082d49"><title>YSO Update | Yap Student Organization</title>
+<style>
+:root{--navy:#082d49;--ocean:#126da7;--sand:#e7c879;--ink:#183b56;--muted:#637f94;--paper:#f2f8fd;--line:#d8eaf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--navy);color:white;padding:18px 4%;}header a{color:white;text-decoration:none;font-weight:850;letter-spacing:.05em}.wrap{width:min(850px,92%);margin:40px auto 70px}.back{display:inline-block;color:var(--ocean);font-weight:800;text-decoration:none;margin-bottom:20px}.article{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:0 16px 40px #082d4912}.type{color:var(--ocean);font-size:.78rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.article h1{color:var(--navy);font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px 0}.meta{color:var(--muted);font-size:.9rem;margin-bottom:22px}.cover{width:100%;max-height:460px;object-fit:cover;border-radius:13px;margin:8px 0 22px}.summary{font-size:1.12rem;font-weight:650;color:#426178}.body{white-space:pre-wrap;overflow-wrap:anywhere}.body p{margin:0 0 1em}footer{background:#0b2938;color:#d8e8e5;padding:28px 4%;text-align:center;font-size:.9rem}
+</style></head><body><header><a href="index.html">YAP STUDENT ORGANIZATION</a></header><main class="wrap"><a class="back" href="updates.html">← Back to Announcements</a><article class="article" id="article"><div class="type">YSO Update</div><h1>Loading…</h1></article></main><footer>Yap Student Organization · College of Micronesia–FSM</footer>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
+const db=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+const root=document.getElementById("article"),id=new URLSearchParams(location.search).get("id"),labels={announcement:"Announcement",article:"Article",news:"News"};
+try{
+ if(!id)throw new Error("This update link is missing its item ID.");
+ const {data,error}=await db.from("content").select("content_type,title,summary,body,image_url,published_at,event_start,location").eq("id",id).eq("status","published").in("content_type",["announcement","article","news"]).maybeSingle();
+ if(error)throw error;if(!data)throw new Error("This update may have been unpublished or is no longer available.");
+ root.replaceChildren();
+ const type=document.createElement("div");type.className="type";type.textContent=labels[data.content_type]||"YSO Update";
+ const title=document.createElement("h1");title.textContent=data.title;
+ const meta=document.createElement("div");meta.className="meta";const date=data.published_at||data.event_start;meta.textContent=[date?new Date(date).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"",data.location||""].filter(Boolean).join(" · ");
+ root.append(type,title,meta);
+ if(data.image_url){const img=document.createElement("img");img.className="cover";img.src=data.image_url;img.alt=data.title;root.append(img)}
+ if(data.summary){const summary=document.createElement("p");summary.className="summary";summary.textContent=data.summary;root.append(summary)}
+ const body=document.createElement("div");body.className="body";body.textContent=data.body||"";
+ if(data.body)root.append(body);
+ if(!data.summary&&!data.body){const empty=document.createElement("p");empty.textContent="No additional description was provided.";root.append(empty)}
+}catch(e){root.innerHTML="";const msg=document.createElement("p");msg.textContent=e.message||"This update could not be loaded.";root.append(msg)}
+</script></body></html>
