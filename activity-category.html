@@ -257,7 +257,7 @@ else{
    const nodes=items.map(item=>{
     const article=document.createElement('article');article.className='published-activity';article.id=item.slug||'';
     const photos=photoMap.get(item.id)||[];
-    if(!photos.length&&item.image_url)photos.push(item.image_url);
+    if(item.image_url&&!photos.includes(item.image_url))photos.unshift(item.image_url);
     if(photos.length){
      const strip=document.createElement('div');strip.className='activity-photo-strip';
      photos.forEach((url,index)=>{const img=document.createElement('img');img.src=url;img.alt=(item.title||'YSO activity')+' photo '+(index+1);img.loading='lazy';strip.append(img)});
