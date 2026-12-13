@@ -136,7 +136,7 @@ img,video,iframe{max-width:100%}
 </style><link rel="stylesheet" href="/assets/mobile-fit.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization seal" style="display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;border:2px solid var(--sand);border-radius:50%;background:#fff;padding:2px"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html" aria-current="page">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header>
 <main id="main"><section class="hero"><div class="wrap hero-content"><div class="eyebrow">Moments together</div><h1>YSO Photo Gallery</h1><p>Snapshots of our activities, culture, service, and community.</p></div></section>
-<section id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">Our memories</div><h2>Growing together, one moment at a time.</h2><p>Browse photos shared by the Yap Student Organization.</p></div><div id="publicGallery" class="gallery-grid"><div class="empty">Gallery photos will appear here.</div></div></div></section></main><dialog class="gallery-detail" id="galleryDetail" aria-labelledby="detailTitle"><div class="detail-top"><button class="detail-close" id="detailClose" type="button">Close ✕</button></div><img class="detail-image" id="detailImage" alt=""><div class="detail-copy"><span class="detail-date" id="detailDate"></span><h2 id="detailTitle"></h2><p id="detailBody"></p></div></dialog>
+<section id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">Our memories</div><h2>Growing together, one moment at a time.</h2><p>Browse photos shared by the Yap Student Organization.</p></div><div id="publicGallery" class="gallery-grid"><div class="empty">Gallery photos will appear here.</div></div></div></section></main><dialog class="gallery-detail" id="galleryDetail" aria-labelledby="detailTitle"><div class="detail-top"><button class="detail-close" id="detailClose" type="button">Close ✕</button></div><img class="detail-image" id="detailImage" alt=""><video class="detail-image hidden" id="detailVideo" controls playsinline preload="metadata"></video><div class="detail-copy"><span class="detail-date" id="detailDate"></span><h2 id="detailTitle"></h2><p id="detailBody"></p></div></dialog>
 <footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
 let reactionTools;
@@ -155,9 +155,9 @@ const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publish
 const grid=document.getElementById("publicGallery");
 const banner=document.querySelector(".hero");
 try{
- const {data:bannerPhotos,error:bannerError}=await client.from("gallery").select("image_url").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ const {data:bannerPhotos,error:bannerError}=await client.from("gallery").select("image_url,media_type").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(bannerError)throw bannerError;
- const images=(bannerPhotos||[]).map(photo=>photo.image_url).filter(Boolean);
+ const images=(bannerPhotos||[]).filter(photo=>photo.media_type!=="video").map(photo=>photo.image_url).filter(Boolean);
  if(banner&&images.length){
   let current=0;
   const setBanner=()=>{banner.style.backgroundImage='linear-gradient(90deg,rgba(3,24,42,.72),rgba(3,31,51,.42)),url("'+images[current].replace(/"/g,"%22")+'")';banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
@@ -168,17 +168,20 @@ try{
 
 const detail=document.getElementById("galleryDetail");
 const detailImage=document.getElementById("detailImage");
+const detailVideo=document.getElementById("detailVideo");
 const detailTitle=document.getElementById("detailTitle");
 const detailBody=document.getElementById("detailBody");
 const detailDate=document.getElementById("detailDate");
-const closeDetail=()=>{if(detail.open)detail.close();if(location.hash.startsWith("#post="))history.replaceState(null,"",location.pathname+location.search)};
+const closeDetail=()=>{if(detailVideo){detailVideo.pause();detailVideo.removeAttribute("src");detailVideo.load()}if(detail.open)detail.close();if(location.hash.startsWith("#post="))history.replaceState(null,"",location.pathname+location.search)};
 document.getElementById("detailClose").addEventListener("click",closeDetail);
 detail.addEventListener("click",event=>{if(event.target===detail)closeDetail()});
-detail.addEventListener("close",()=>{if(location.hash.startsWith("#post="))history.replaceState(null,"",location.pathname+location.search)});
+detail.addEventListener("close",()=>{if(detailVideo){detailVideo.pause();detailVideo.removeAttribute("src");detailVideo.load()}if(location.hash.startsWith("#post="))history.replaceState(null,"",location.pathname+location.search)});
 function postHash(photo){return "#post="+encodeURIComponent(photo.image_url)}
 function openPost(photo,updateUrl=true){
- detailImage.src=photo.image_url;
- detailImage.alt=photo.alt_text||photo.caption||"YSO activity photo";
+ const isVideo=photo.media_type==="video";
+ detailImage.classList.toggle("hidden",isVideo);detailVideo.classList.toggle("hidden",!isVideo);
+ if(isVideo){detailVideo.src=photo.image_url;detailVideo.load();detailVideo.play().catch(()=>{})}
+ else{detailVideo.pause();detailVideo.removeAttribute("src");detailVideo.load();detailImage.src=photo.image_url;detailImage.alt=photo.alt_text||photo.caption||"YSO activity photo"}
  detailTitle.textContent=photo.caption||"YSO community moment";
  detailBody.textContent=photo.summary||photo.alt_text||"A moment from the Yap Student Organization’s activities, culture, and community.";
  detailDate.textContent=photo.created_at?new Date(photo.created_at).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
@@ -186,18 +189,20 @@ function openPost(photo,updateUrl=true){
  if(!detail.open)detail.showModal();
 }
 function makeCard(photo){
- const card=document.createElement("article"),open=document.createElement("button"),img=document.createElement("img"),copy=document.createElement("div"),heading=document.createElement("h3");
+ const card=document.createElement("article"),open=document.createElement("button"),copy=document.createElement("div"),heading=document.createElement("h3");
  open.type="button";open.className="gallery-open";open.setAttribute("aria-label","Open post: "+(photo.caption||"YSO community moment"));
- img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";
+ let media;
+ if(photo.media_type==="video"){media=document.createElement("video");media.src=photo.image_url;media.muted=true;media.playsInline=true;media.preload="metadata";media.setAttribute("aria-label",photo.alt_text||photo.caption||"YSO activity video")}
+ else{media=document.createElement("img");media.src=photo.image_url;media.alt=photo.alt_text||photo.caption||"YSO activity photo";media.loading="lazy"}
  heading.textContent=photo.caption||"YSO community moment";
- open.append(img,heading);open.addEventListener("click",()=>openPost(photo));
+ open.append(media,heading);open.addEventListener("click",()=>openPost(photo));
  copy.className="gallery-copy";
  const shareUrl="gallery.html"+postHash(photo);
- copy.append(createReactionControl(photoReactionKey(photo.image_url)),createShareControl({title:photo.caption||"YSO community photo",url:shareUrl,imageUrl:photo.image_url}));
+ copy.append(createReactionControl(photoReactionKey(photo.image_url)),createShareControl({title:photo.caption||"YSO community media",url:shareUrl,imageUrl:photo.image_url}));
  card.append(open,copy);return card;
 }
 try{
- const galleryResult=await client.from("gallery").select("image_url,caption,alt_text,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ const galleryResult=await client.from("gallery").select("image_url,caption,alt_text,media_type,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(galleryResult.error)throw galleryResult.error;
  const activityResult=await client.from("content").select("title,summary,image_url,published_at,event_start,slug").eq("content_type","event").eq("status","published").not("image_url","is",null).order("published_at",{ascending:false,nullsFirst:false});
  if(activityResult.error)console.warn("YSO activity photos could not be loaded; showing gallery photos:",activityResult.error);
