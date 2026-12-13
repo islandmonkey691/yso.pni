@@ -215,7 +215,7 @@ try{
   if(!copy)return;copy.classList.add('event-category-copy');
   if(item?.image_url){const img=document.createElement('img');img.className='event-latest-photo';img.src=item.image_url;img.alt=(item.title||categories[category][2])+' — latest published activity';img.loading='lazy';copy.prepend(img)}
   const count=(data||[]).filter(x=>(x.slug||'').startsWith('activity-'+category+'-')).length;
-  const note=document.createElement('small');note.style.cssText='display:block;margin-top:8px;color:var(--ocean);font-weight:800';note.textContent=count+' published '+(count===1?'activity':'activities')+' · Discover →';const p=copy.querySelector('p');if(p)p.append(note);
+  const note=document.createElement('small');note.style.cssText='display:block;margin-top:8px;color:var(--ocean);font-weight:800';note.textContent=count+' published '+(count===1?'activity':'activities');const p=copy.querySelector('p');if(p)p.append(note);
  });
 
 }catch(error){console.error('Could not load YSO activity counts',error)}
