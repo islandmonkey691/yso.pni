@@ -176,10 +176,10 @@
 <form id="galleryUploadForm"><div class="editor-grid">
 <div class="field fullrow"><label for="galleryCaption">Title / caption</label><input id="galleryCaption" maxlength="180" required placeholder="e.g. Fall 2026 Community Service"></div>
 <div class="field fullrow"><label for="galleryAltText">Description</label><textarea id="galleryAltText" rows="3" placeholder="Add a short description for visitors and screen readers"></textarea></div>
-<div class="field fullrow"><label for="galleryMediaFile">Choose photos or video</label><input id="galleryMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple required><small class="muted">Select multiple photos to create one post. You may upload one video as a post by itself. Photos: JPG, PNG, WEBP, GIF. Videos: MP4, WEBM, MOV. Maximum 50 MB per file.</small></div>
+<div class="field fullrow"><label for="galleryMediaFile">Choose photos or video</label><input id="galleryMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple required><small class="muted">Select multiple photos for one post (maximum 8 MB each), or one video by itself (MP4, WEBM, MOV; maximum 1 minute and 20 MB). Videos load only when visitors play them.</small></div>
 <div class="field"><label for="galleryPublishStatus">Publishing status</label><select id="galleryPublishStatus"><option value="published">Publish to public Gallery</option><option value="draft">Save as draft (hidden)</option></select></div>
 <div class="field"><label>Feature placement</label>
-<label style="display:flex;align-items:flex-start;gap:9px;font-weight:650"><input id="galleryToHighlight" type="checkbox" style="width:auto;margin-top:4px"><span>Feature in Explore Highlights<small class="muted" style="display:block;font-weight:400">Featured videos play automatically, muted and looped.</small></span></label>
+<label style="display:flex;align-items:flex-start;gap:9px;font-weight:650"><input id="galleryToHighlight" type="checkbox" style="width:auto;margin-top:4px"><span>Feature in Explore Highlights<small class="muted" style="display:block;font-weight:400">Featured videos play muted only while their highlight slide is active.</small></span></label>
 <label style="display:flex;align-items:flex-start;gap:9px;font-weight:650;margin-top:12px"><input id="galleryToHomepage" type="checkbox" style="width:auto;margin-top:4px"><span>Use in homepage slideshow<small class="muted" style="display:block;font-weight:400">For photos only.</small></span></label>
 </div></div>
 <div class="form-actions"><button class="btn primary" type="submit" id="galleryUploadBtn">Upload to Gallery</button><button class="btn ghost" type="reset">Clear form</button><span id="galleryUploadNotice" class="muted" aria-live="polite"></span></div></form></div>
@@ -316,6 +316,15 @@ function renderGallery(items){
   return '<article class="gallery-item">'+preview+'<div><strong>'+esc(x.caption||'YSO media')+'</strong><p>'+esc(isVideo?'Video':'Photo')+' · '+esc(x.alt_text||'')+'</p><p>'+galleryStatus+' '+highlightStatus+' '+homeStatus+'</p><div class="row-actions"><button class="btn ghost small" data-gallery-toggle="'+x.id+'" data-next="'+(!x.is_published)+'">'+(x.is_published?'Hide from gallery':'Publish to gallery')+'</button>'+(x.is_published?'<button class="btn ghost small" data-notify-gallery="'+x.id+'">Retry email</button>':'')+'<button class="btn gold small" data-gallery-highlight="'+x.id+'" data-next="'+(!x.is_highlight)+'" '+disabled+'>'+(x.is_highlight?'Remove Explore highlight':'Feature in Explore Highlights')+'</button><button class="btn gold small" data-gallery-home-slide="'+x.id+'" data-next="'+(!x.is_homepage_slide)+'" '+(disabled||isVideo?'disabled':'')+'>'+(x.is_homepage_slide?'Remove homepage slide':'Use in homepage slideshow')+'</button><button class="btn danger small" data-gallery-delete="'+x.id+'">Delete</button></div></div></article>';
  }).join(''):'<div class="empty" style="grid-column:1/-1">No photos or videos uploaded yet. Use the form above to add your first item.</div>';
 }
+async function readVideoDuration(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file),video=document.createElement('video');
+  video.preload='metadata';
+  video.onloadedmetadata=()=>{const duration=video.duration;URL.revokeObjectURL(url);resolve(duration)};
+  video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('The video duration could not be read. Please try an MP4 or WEBM file.'))};
+  video.src=url;
+ });
+}
 async function uploadGalleryMedia(e){
  e.preventDefault();
  const files=Array.from($('galleryMediaFile').files||[]);
@@ -325,8 +334,15 @@ async function uploadGalleryMedia(e){
  const videos=files.filter(file=>videoTypes.includes(file.type));
  if(!valid){notice('galleryUploadNotice','Choose JPG, PNG, WEBP, GIF, MP4, WEBM, or MOV files.',true);return}
  if(videos.length&&(files.length>1)){notice('galleryUploadNotice','A video must be uploaded as its own post. Select multiple photos together for a photo post.',true);return}
- if(files.some(file=>file.size>50*1024*1024)){notice('galleryUploadNotice','Each file must be 50 MB or smaller.',true);return}
  const isVideo=videos.length===1;
+ if(isVideo&&videos[0].size>20*1024*1024){notice('galleryUploadNotice','Videos must be 20 MB or smaller.',true);return}
+ if(!isVideo&&files.some(file=>file.size>8*1024*1024)){notice('galleryUploadNotice','Each photo must be 8 MB or smaller. Resize large photos before uploading.',true);return}
+ if(isVideo){
+  let duration;
+  try{duration=await readVideoDuration(videos[0])}catch(error){notice('galleryUploadNotice',error.message||'This video could not be checked. Please try an MP4 or WEBM file.',true);return}
+  if(!Number.isFinite(duration)||duration<=0){notice('galleryUploadNotice','This video has an invalid duration. Please choose another video.',true);return}
+  if(duration>60.25){notice('galleryUploadNotice','Videos must be 1 minute (60 seconds) or shorter.',true);return}
+ }
  if(isVideo&&$('galleryToHomepage').checked){notice('galleryUploadNotice','Homepage slideshow currently supports photos only. Uncheck that option for this video.',true);return}
  const caption=$('galleryCaption').value.trim();
  if(!caption){notice('galleryUploadNotice','Enter a title or caption.',true);return}
