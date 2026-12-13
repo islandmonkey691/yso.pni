@@ -176,7 +176,7 @@
 <form id="galleryUploadForm"><div class="editor-grid">
 <div class="field fullrow"><label for="galleryCaption">Title / caption</label><input id="galleryCaption" maxlength="180" required placeholder="e.g. Fall 2026 Community Service"></div>
 <div class="field fullrow"><label for="galleryAltText">Description</label><textarea id="galleryAltText" rows="3" placeholder="Add a short description for visitors and screen readers"></textarea></div>
-<div class="field fullrow"><label for="galleryMediaFile">Choose photo or video</label><input id="galleryMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required><small class="muted">Photos: JPG, PNG, WEBP, GIF. Videos: MP4, WEBM, MOV. Maximum file size: 50 MB.</small></div>
+<div class="field fullrow"><label for="galleryMediaFile">Choose photos or video</label><input id="galleryMediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple required><small class="muted">Select multiple photos to create one post. You may upload one video as a post by itself. Photos: JPG, PNG, WEBP, GIF. Videos: MP4, WEBM, MOV. Maximum 50 MB per file.</small></div>
 <div class="field"><label for="galleryPublishStatus">Publishing status</label><select id="galleryPublishStatus"><option value="published">Publish to public Gallery</option><option value="draft">Save as draft (hidden)</option></select></div>
 <div class="field"><label>Feature placement</label>
 <label style="display:flex;align-items:flex-start;gap:9px;font-weight:650"><input id="galleryToHighlight" type="checkbox" style="width:auto;margin-top:4px"><span>Feature in Explore Highlights<small class="muted" style="display:block;font-weight:400">Featured videos play automatically, muted and looped.</small></span></label>
@@ -256,36 +256,45 @@ function renderGallery(items){
 }
 async function uploadGalleryMedia(e){
  e.preventDefault();
- const file=$('galleryMediaFile').files?.[0];
- if(!file){notice('galleryUploadNotice','Choose a photo or video first.',true);return}
- const imageTypes=['image/jpeg','image/png','image/webp','image/gif'];
- const videoTypes=['video/mp4','video/webm','video/quicktime'];
- const isImage=imageTypes.includes(file.type),isVideo=videoTypes.includes(file.type);
- if(!isImage&&!isVideo){notice('galleryUploadNotice','Choose JPG, PNG, WEBP, GIF, MP4, WEBM, or MOV media.',true);return}
- if(file.size>50*1024*1024){notice('galleryUploadNotice','The selected file is larger than 50 MB.',true);return}
+ const files=Array.from($('galleryMediaFile').files||[]);
+ if(!files.length){notice('galleryUploadNotice','Choose one or more photos first.',true);return}
+ const imageTypes=['image/jpeg','image/png','image/webp','image/gif'],videoTypes=['video/mp4','video/webm','video/quicktime'];
+ const valid=files.every(file=>imageTypes.includes(file.type)||videoTypes.includes(file.type));
+ const videos=files.filter(file=>videoTypes.includes(file.type));
+ if(!valid){notice('galleryUploadNotice','Choose JPG, PNG, WEBP, GIF, MP4, WEBM, or MOV files.',true);return}
+ if(videos.length&&(files.length>1)){notice('galleryUploadNotice','A video must be uploaded as its own post. Select multiple photos together for a photo post.',true);return}
+ if(files.some(file=>file.size>50*1024*1024)){notice('galleryUploadNotice','Each file must be 50 MB or smaller.',true);return}
+ const isVideo=videos.length===1;
  if(isVideo&&$('galleryToHomepage').checked){notice('galleryUploadNotice','Homepage slideshow currently supports photos only. Uncheck that option for this video.',true);return}
  const caption=$('galleryCaption').value.trim();
  if(!caption){notice('galleryUploadNotice','Enter a title or caption.',true);return}
  const user=(await supabase.auth.getUser()).data.user;
  if(!user){notice('galleryUploadNotice','Your admin session has expired. Sign in again.',true);return}
- const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
- const path='gallery/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;
+ const postId=crypto.randomUUID(),uploadedPaths=[];
  const btn=$('galleryUploadBtn');btn.disabled=true;btn.textContent='Uploading…';
- notice('galleryUploadNotice','Uploading media to the YSO library. Please keep this page open.');
+ notice('galleryUploadNotice','Uploading '+files.length+' file'+(files.length===1?'':'s')+' for one post. Please keep this page open.');
  try{
-  const {error:uploadError}=await supabase.storage.from('yso-media').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
-  if(uploadError)throw uploadError;
-  const {data:urlData}=supabase.storage.from('yso-media').getPublicUrl(path);
   const isPublished=$('galleryPublishStatus').value==='published';
-  const record={image_url:urlData.publicUrl,media_type:isVideo?'video':'image',caption,alt_text:$('galleryAltText').value.trim()||caption,is_published:isPublished,is_highlight:isPublished&&$('galleryToHighlight').checked,is_homepage_slide:isPublished&&$('galleryToHomepage').checked,created_by:user.id};
-  const {data:saved,error:insertError}=await supabase.from('gallery').insert(record).select().single();
-  if(insertError){await supabase.storage.from('yso-media').remove([path]);throw insertError}
-  if(isPublished){const notification=await notifyPublished('gallery',saved.id);if(!notification.ok)alert('Media was published, but follower email notifications need attention: '+notification.message)}
+  const records=[];
+  for(let i=0;i<files.length;i++){
+   const file=files[i],ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+   const path='gallery/'+postId+'/'+String(i+1).padStart(2,'0')+'-'+crypto.randomUUID()+'.'+ext;
+   const {error:uploadError}=await supabase.storage.from('yso-media').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
+   if(uploadError)throw uploadError;
+   uploadedPaths.push(path);
+   const {data:urlData}=supabase.storage.from('yso-media').getPublicUrl(path);
+   records.push({post_id:postId,image_url:urlData.publicUrl,media_type:isVideo?'video':'image',caption,alt_text:$('galleryAltText').value.trim()||caption,is_published:isPublished,is_highlight:isPublished&&$('galleryToHighlight').checked,is_homepage_slide:isPublished&&$('galleryToHomepage').checked,created_by:user.id,sort_order:i});
+  }
+  const {data:saved,error:insertError}=await supabase.from('gallery').insert(records).select();
+  if(insertError)throw insertError;
+  if(isPublished&&saved?.length){const notification=await notifyPublished('gallery',saved[0].id);if(!notification.ok)alert('Media was published, but follower email notifications need attention: '+notification.message)}
   $('galleryUploadForm').reset();
   await refreshAll();
-  notice('galleryUploadNotice',isPublished?'Media uploaded and published to the Gallery.':'Media uploaded as a draft. Publish it when ready.');
- }catch(error){notice('galleryUploadNotice',error.message||'The media could not be uploaded.',true)}
- finally{btn.disabled=false;btn.textContent='Upload to Gallery'}
+  notice('galleryUploadNotice',isPublished?'One Gallery post published with '+files.length+' '+(isVideo?'video':'photo'+(files.length===1?'':'s'))+'.':'One draft post saved with '+files.length+' file'+(files.length===1?'':'s')+'.');
+ }catch(error){
+  if(uploadedPaths.length)await supabase.storage.from('yso-media').remove(uploadedPaths);
+  notice('galleryUploadNotice',error.message||'The media could not be uploaded.',true);
+ }finally{btn.disabled=false;btn.textContent='Upload to Gallery'}
 }
 async function uploadSelectedImage(inputId,urlInputId,folder,noticeId){const file=$(inputId).files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)){notice(noticeId,'Please choose a JPG, PNG, WEBP, or GIF image.',true);$(inputId).value='';return}if(file.size>8*1024*1024){notice(noticeId,'Please choose an image smaller than 8 MB.',true);$(inputId).value='';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path=folder+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;notice(noticeId,'Uploading photo…');const {error}=await supabase.storage.from('yso-media').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(error){notice(noticeId,error.message,true);return}const {data}=supabase.storage.from('yso-media').getPublicUrl(path);$(urlInputId).value=data.publicUrl;notice(noticeId,'Photo uploaded. Save the content or add the gallery photo to use it.');}
 
