@@ -195,7 +195,7 @@ img,video,iframe{max-width:100%}
     gap:14px!important;width:100%!important;max-width:100%!important;min-width:0!important;
     margin:0!important;padding:13px!important;box-sizing:border-box!important;overflow:hidden
   }
-  .activity-photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%;margin-bottom:8px}.activity-photo-strip img{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px}.activity-photo-count{display:block;color:#637f94;font-weight:700;margin:0 0 6px}.published-activity>img{
+  .activity-photo-preview{position:relative;display:block;width:100%;min-width:0;padding:0;border:0;border-radius:12px;overflow:hidden;background:#071f2b;cursor:pointer;text-align:left}.activity-photo-preview img{display:block;width:100%;height:100%;min-height:220px;max-height:360px;object-fit:cover;border-radius:12px}.activity-photo-preview .activity-photo-count{position:absolute;right:12px;top:12px;background:#071f2be8;color:#fff;border-radius:20px;padding:6px 11px;font-size:.82rem;font-weight:800}.activity-photo-preview .activity-photo-hint{position:absolute;left:12px;bottom:12px;background:#071f2be8;color:#fff;border-radius:20px;padding:6px 11px;font-size:.78rem;font-weight:800}.activity-detail{width:min(900px,calc(100% - 28px));max-width:900px;max-height:92dvh;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #061d2d70;overflow:auto}.activity-detail::backdrop{background:#061d2dcc;backdrop-filter:blur(4px)}.activity-detail-top{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px;background:#fffe;border-bottom:1px solid var(--line)}.activity-detail-close{border:0;border-radius:999px;background:var(--foam);color:var(--navy);font-weight:800;padding:9px 14px;cursor:pointer}.activity-detail-media{position:relative;display:flex;align-items:center;justify-content:center;background:#071f2b;min-height:180px}.activity-detail-media img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#071f2b}.activity-detail-nav{position:absolute;z-index:2;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:44px;height:44px;background:#ffffffdf;color:#071f2b;font-size:30px;line-height:1;cursor:pointer}.activity-detail-nav:disabled{opacity:.25;cursor:default}.activity-detail-prev{left:10px}.activity-detail-next{right:10px}.activity-detail-count{text-align:center;padding:8px;color:#607080;font-size:.9rem}.activity-detail-copy{padding:20px 24px 24px}.activity-detail-copy h2{margin:0 0 8px}.activity-detail-copy p{white-space:pre-wrap;color:var(--muted);margin:8px 0}@media(max-width:680px){.activity-photo-preview img{min-height:190px;max-height:250px}.activity-detail-copy{padding:16px}.activity-detail-media img{max-height:55vh}}.published-activity>img{
     display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
     min-height:0!important;max-height:52svh!important;object-fit:contain!important;
     object-position:center!important;margin:0 auto!important;border-radius:11px!important
@@ -215,7 +215,8 @@ img,video,iframe{max-width:100%}
 <main id="main">
 <section class="category-hero"><div class="wrap"><a class="crumb" href="events.html">← All Activities</a><div class="kicker" id="categoryKicker">YSO ACTIVITIES</div><h1 id="categoryTitle">Discover activities</h1><p id="categoryDescription">Published stories, photos, and highlights from YSO.</p></div></section>
 <section class="category-content"><div class="wrap"><div class="activity-count" id="activityCount">Loading published activities…</div><div class="activity-list" id="activityList" aria-live="polite"></div></div></section>
-</main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
+</main><dialog class="activity-detail" id="activityDetail" aria-labelledby="activityDetailTitle"><div class="activity-detail-top"><button class="activity-detail-close" id="activityDetailClose" type="button">Close ✕</button></div><div class="activity-detail-media"><button class="activity-detail-nav activity-detail-prev" id="activityDetailPrev" type="button" aria-label="Previous photo">‹</button><img id="activityDetailImage" alt=""><button class="activity-detail-nav activity-detail-next" id="activityDetailNext" type="button" aria-label="Next photo">›</button></div><div class="activity-detail-count" id="activityDetailCount" aria-live="polite"></div><div class="activity-detail-copy"><h2 id="activityDetailTitle"></h2><div class="activity-meta" id="activityDetailMeta"></div><p id="activityDetailSummary"></p><p id="activityDetailBody"></p></div></dialog>
+<footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { createReactionControl, photoReactionKey, createShareControl } from "/assets/reactions.js";
@@ -234,6 +235,34 @@ try{
 }catch(error){console.error("YSO activity banner slideshow:",error);}
 
 const categories={"community-service":{"number":"01","tag":"SERVICE","title":"Community service & projects","description":"Discover YSO volunteer projects, campus clean-ups, community beautification, event support, and service to our local community."},"cultural-performances":{"number":"02","tag":"CULTURE","title":"Cultural performances & celebrations","description":"Discover activities celebrating Yapese heritage through traditional dance, cultural demonstrations, language, storytelling, food, and island-style celebrations."},"college-events":{"number":"03","tag":"CAMPUS","title":"College events & student activities","description":"Discover YSO participation in college programs, campus events, student engagement, and activities that build COM-FSM community."},"meetings-gatherings":{"number":"04","tag":"CONNECT","title":"Meetings & member gatherings","description":"Discover member meetings, planning sessions, gatherings, and opportunities to connect with the YSO community."}};
+const activityDetail=document.getElementById('activityDetail');
+const activityDetailImage=document.getElementById('activityDetailImage');
+let activeActivityPhotos=[],activeActivityIndex=0;
+function showActivityPhoto(){
+ if(!activeActivityPhotos.length)return;
+ activityDetailImage.src=activeActivityPhotos[activeActivityIndex];
+ activityDetailImage.alt='Activity photo '+(activeActivityIndex+1);
+ document.getElementById('activityDetailCount').textContent=activeActivityPhotos.length>1?(activeActivityIndex+1)+' of '+activeActivityPhotos.length:'';
+ document.getElementById('activityDetailPrev').disabled=activeActivityIndex===0;
+ document.getElementById('activityDetailNext').disabled=activeActivityIndex===activeActivityPhotos.length-1;
+}
+function openActivityDetail(item,photos){
+ activeActivityPhotos=photos;activeActivityIndex=0;
+ document.getElementById('activityDetailTitle').textContent=item.title||'YSO activity';
+ document.getElementById('activityDetailSummary').textContent=item.summary||'';
+ document.getElementById('activityDetailBody').textContent=item.body||'';
+ const meta=document.getElementById('activityDetailMeta');meta.replaceChildren();
+ if(item.event_start){const date=document.createElement('span');date.textContent=new Date(item.event_start).toLocaleString(undefined,{dateStyle:'long',timeStyle:'short'});meta.append(date)}
+ if(item.location){const place=document.createElement('span');place.textContent=item.location;meta.append(place)}
+ showActivityPhoto();if(!activityDetail.open)activityDetail.showModal();
+}
+document.getElementById('activityDetailClose').addEventListener('click',()=>activityDetail.close());
+activityDetail.addEventListener('click',event=>{if(event.target===activityDetail)activityDetail.close()});
+document.getElementById('activityDetailPrev').addEventListener('click',()=>{if(activeActivityIndex>0){activeActivityIndex--;showActivityPhoto()}});
+document.getElementById('activityDetailNext').addEventListener('click',()=>{if(activeActivityIndex<activeActivityPhotos.length-1){activeActivityIndex++;showActivityPhoto()}});
+let activityTouchStart=0;
+activityDetailImage.addEventListener('touchstart',event=>{activityTouchStart=event.changedTouches[0].clientX},{passive:true});
+activityDetailImage.addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-activityTouchStart;if(Math.abs(delta)>45){if(delta<0&&activeActivityIndex<activeActivityPhotos.length-1)activeActivityIndex++;else if(delta>0&&activeActivityIndex>0)activeActivityIndex--;showActivityPhoto()}},{passive:true});
 const params=new URLSearchParams(window.location.search);
 const category=params.get('category')||'';
 const selected=categories[category];
@@ -259,10 +288,12 @@ else{
     const photos=photoMap.get(item.id)||[];
     if(item.image_url&&!photos.includes(item.image_url))photos.unshift(item.image_url);
     if(photos.length){
-     const strip=document.createElement('div');strip.className='activity-photo-strip';
-     photos.forEach((url,index)=>{const img=document.createElement('img');img.src=url;img.alt=(item.title||'YSO activity')+' photo '+(index+1);img.loading='lazy';strip.append(img)});
-     article.append(strip);
-     if(photos.length>1){const total=document.createElement('small');total.className='activity-photo-count';total.textContent=photos.length+' photos';article.append(total)}
+     const preview=document.createElement('button');preview.type='button';preview.className='activity-photo-preview';preview.setAttribute('aria-label','Preview '+photos.length+' photos for '+(item.title||'YSO activity'));
+     const img=document.createElement('img');img.src=photos[0];img.alt=(item.title||'YSO activity')+' photo 1';img.loading='lazy';preview.append(img);
+     if(photos.length>1){const total=document.createElement('span');total.className='activity-photo-count';total.textContent=photos.length+' photos';preview.append(total)}
+     const hint=document.createElement('span');hint.className='activity-photo-hint';hint.textContent='Tap to view photos';preview.append(hint);
+     preview.addEventListener('click',()=>openActivityDetail(item,photos));
+     article.append(preview);
     }
     const copy=document.createElement('div');copy.className='activity-copy';
     const h=document.createElement('h2');h.textContent=item.title||'YSO activity';copy.append(h);
