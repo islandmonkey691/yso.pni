@@ -6,14 +6,32 @@ const yso = createClient(
   { db: { schema: "yso" } }
 );
 
-// Show the email signup directly inside the Events page's Stay connected section.
-// No duplicate Follow YSO CTA is needed; the form's Submit button remains.
+// Keep the Events page footer compact: show one small button and reveal
+// the email signup form only when a visitor asks to open it.
 const host = document.querySelector(".join-card");
 if (host) {
+  host.innerHTML = `
+    <button id="followYsoToggle" type="button" aria-expanded="false" aria-controls="follow-yso">
+      Get YSO updates
+    </button>
+    <div id="follow-yso" aria-label="YSO email signup" hidden>
+      <form id="ysoFollowForm">
+        <label class="follow-honey" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label for="ysoFollowEmail"><strong>Get YSO updates by email</strong></label>
+        <input id="ysoFollowEmail" type="email" name="email" autocomplete="email" placeholder="Enter your email address" required maxlength="254">
+        <label class="follow-consent"><input type="checkbox" name="consent" required> I agree to receive YSO email updates.</label>
+        <button class="follow-submit" type="submit">Submit</button>
+      </form>
+      <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
+    </div>
+  `;
+
   const styles = document.createElement("style");
   styles.textContent = `
-    #follow-yso{display:block;margin-top:16px;padding:14px;background:#f2f8fd;border:1px solid #d8eaf7;border-radius:12px}
-    #follow-yso.is-open{display:block}
+    #followYsoToggle{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #d8eaf7;border-radius:999px;background:#e7c879;color:#082d49;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+    #followYsoToggle:hover{filter:brightness(1.04);transform:translateY(-1px)}
+    #follow-yso{margin-top:14px;padding:14px;background:#f2f8fd;border:1px solid #d8eaf7;border-radius:12px}
+    #follow-yso[hidden]{display:none}
     #follow-yso form{display:grid;gap:9px;max-width:420px}
     #follow-yso input[type=email]{width:100%;min-height:42px;border:1px solid #b9d1df;border-radius:8px;padding:9px 11px;font:inherit;font-size:16px;background:#fff;color:#183b56}
     #follow-yso .follow-consent{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#36566b}
@@ -25,20 +43,15 @@ if (host) {
   `;
   document.head.append(styles);
 
-  const panel = document.createElement("div");
-  panel.id = "follow-yso";
-  panel.setAttribute("aria-label", "YSO email signup");
-  panel.innerHTML = `
-    <form id="ysoFollowForm">
-      <label class="follow-honey" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label for="ysoFollowEmail"><strong>Get YSO updates by email</strong></label>
-      <input id="ysoFollowEmail" type="email" name="email" autocomplete="email" placeholder="Enter your email address" required maxlength="254">
-      <label class="follow-consent"><input type="checkbox" name="consent" required> I agree to receive YSO email updates.</label>
-      <button class="follow-submit" type="submit">Submit</button>
-    </form>
-    <p class="follow-status" id="ysoFollowStatus" role="status" aria-live="polite"></p>
-  `;
-  host.append(panel);
+  const toggle = host.querySelector("#followYsoToggle");
+  const panel = host.querySelector("#follow-yso");
+  toggle.addEventListener("click", () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    toggle.setAttribute("aria-expanded", String(opening));
+    toggle.textContent = opening ? "Close signup" : "Get YSO updates";
+    if (opening) panel.querySelector("#ysoFollowEmail").focus();
+  });
 
   const form = panel.querySelector("#ysoFollowForm");
   form.addEventListener("submit", async (event) => {
