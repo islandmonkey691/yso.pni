@@ -70,3 +70,71 @@ button,input,select,textarea{max-width:100%;font:inherit}
  .nav a{font-size:.75rem!important;padding:7px 9px!important}
  .hero h1{font-size:2.05rem!important}
 }
+
+/* Final phone layout: centered reading views, full-width media, and consistent menus */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;min-width:320px;overflow-x:hidden}
+  body{margin:0}
+  main,.wrap,.container{min-width:0;max-width:100%}
+  .wrap,.container{width:calc(100% - 28px)!important;margin-left:auto!important;margin-right:auto!important}
+  .article{
+    display:block;width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0 auto!important;padding:clamp(16px,4.5vw,24px)!important;
+    border-radius:14px;overflow-wrap:anywhere;box-sizing:border-box
+  }
+  .article h1{max-width:100%;font-size:clamp(1.65rem,7vw,2.35rem)!important;line-height:1.15;overflow-wrap:anywhere}
+  .article .cover,.cover{
+    display:block;width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:52svh!important;object-fit:contain!important;object-position:center;
+    margin:12px auto 18px!important;border-radius:12px
+  }
+  .article .body,.article .summary,.article .meta{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+  .article .body{white-space:pre-wrap;line-height:1.7}
+  .gallery-detail{
+    position:fixed!important;inset:0!important;margin:auto!important;
+    width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
+    max-height:calc(100dvh - 16px)!important;height:auto!important;
+    border-radius:14px!important;overflow-x:hidden!important;overflow-y:auto!important;
+    box-sizing:border-box!important
+  }
+  .gallery-detail .detail-top,.gallery-detail .detail-copy{width:100%;min-width:0;box-sizing:border-box}
+  .gallery-detail .detail-image{
+    display:block;width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:48dvh!important;object-fit:contain!important;object-position:center
+  }
+  .gallery-detail .detail-copy{padding:16px!important;overflow-wrap:anywhere}
+  .gallery-detail .detail-copy h2{font-size:clamp(1.35rem,6vw,1.9rem)!important;overflow-wrap:anywhere}
+  .gallery-detail .detail-copy p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+  header{width:100%;max-width:100%;overflow:visible}
+  header .top,.top{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:8px!important;min-width:0;width:100%
+  }
+  .nav,.nav.open{
+    display:flex!important;flex:1 0 100%!important;flex-direction:row!important;
+    flex-wrap:nowrap!important;align-items:center!important;gap:9px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+    padding:8px 2px 11px!important;background:transparent!important;
+    box-shadow:none!important;border:0!important;scrollbar-width:thin!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
+    overscroll-behavior-x:contain!important
+  }
+  .nav a{
+    display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+    justify-content:center!important;min-width:max-content!important;min-height:40px!important;
+    padding:8px 12px!important;border:1px solid #ffffff35!important;
+    border-radius:999px!important;white-space:nowrap!important;font-size:.82rem!important
+  }
+  .nav .nav-join{margin:0!important}
+  .updates,.events,.cards,.leaders,.gallery-grid,.activity-list,.activity-posts{
+    min-width:0;max-width:100%
+  }
+  .update,.event,.card,.leader,.join-card,.published-activity{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  img,video,iframe{max-width:100%}
+}
+@media(max-width:390px){
+  .wrap,.container{width:calc(100% - 22px)!important}
+  .article{padding:15px!important}
+  .gallery-detail{width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important}
+}
