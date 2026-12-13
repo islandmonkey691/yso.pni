@@ -223,7 +223,7 @@ import { createReactionControl, photoReactionKey, createShareControl } from "/as
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 const banner=document.querySelector(".category-hero");
 try{
- const {data:bannerPhotos,error:bannerError}=await ysoClient.from("gallery").select("image_url").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ const {data:bannerPhotos,error:bannerError}=await ysoClient.from("gallery").select("image_url").eq("is_published",true).eq("media_type","image").eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(bannerError)throw bannerError;
  const images=(bannerPhotos||[]).map(photo=>photo.image_url).filter(Boolean);
  if(banner&&images.length){
@@ -289,7 +289,7 @@ else{
     if(item.image_url&&!photos.includes(item.image_url))photos.unshift(item.image_url);
     if(photos.length){
      const preview=document.createElement('button');preview.type='button';preview.className='activity-photo-preview';preview.setAttribute('aria-label','Preview '+photos.length+' photos for '+(item.title||'YSO activity'));
-     const img=document.createElement('img');img.src=photos[0];img.alt=(item.title||'YSO activity')+' photo 1';img.loading='lazy';preview.append(img);
+     const img=document.createElement('img');img.src=photos[0];img.alt=(item.title||'YSO activity')+' photo 1';img.loading='lazy';img.decoding='async';preview.append(img);
      if(photos.length>1){const total=document.createElement('span');total.className='activity-photo-count';total.textContent=photos.length+' photos';preview.append(total)}
      const hint=document.createElement('span');hint.className='activity-photo-hint';hint.textContent='Tap to view photos';preview.append(hint);
      preview.addEventListener('click',()=>openActivityDetail(item,photos));
