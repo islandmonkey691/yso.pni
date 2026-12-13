@@ -132,16 +132,16 @@
 </div><div class="form-actions"><button class="btn primary" type="submit" id="saveDraftBtn">Save changes</button><button class="btn gold" type="button" id="publishBtn">Publish now</button><button class="btn danger hidden" type="button" id="deleteBtn">Delete</button><span id="editorNotice" class="muted" aria-live="polite"></span></div>
 </form></div></section>
 <section id="view-officers" class="view hidden">
-<div class="page-head"><div><h1>Officer Management</h1><p>Add or update officer photos, names, positions, and short introductions. Published profiles appear on the public Leadership page.</p></div><button class="btn primary" id="newOfficerBtn">＋ Add officer</button></div>
+<div class="page-head"><div><h1>Officer &amp; Adviser Management</h1><p>Add or update officer and adviser photos, names, positions, and short introductions. Published profiles appear on the public Leadership page.</p></div><button class="btn primary" id="newOfficerBtn">＋ Add officer</button></div>
 <div class="panel" id="officerEditorPanel" style="margin-bottom:18px"><h2 id="officerEditorTitle">Add an officer</h2>
 <form id="officerForm"><input type="hidden" id="officerId"><div class="editor-grid">
-<div class="field"><label for="officerPosition">Officer position</label><select id="officerPosition" required><option value="">Select position</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Treasurer</option><option>Other Officer</option></select></div>
+<div class="field"><label for="officerPosition">Officer position</label><select id="officerPosition" required><option value="">Select position</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Treasurer</option><option>Adviser</option><option>Co-Adviser</option><option>Other Officer</option></select></div>
 <div class="field"><label for="officerName">Full name</label><input id="officerName" maxlength="180" required placeholder="Enter officer's full name"></div>
 <div class="field fullrow"><label for="officerIntro">Short introduction (optional)</label><textarea id="officerIntro" rows="3" placeholder="A short introduction or responsibility description"></textarea></div>
 <div class="field fullrow"><label for="officerPhoto">Officer photograph</label><input id="officerPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="muted" id="officerPhotoNotice">Upload a clear portrait photo (JPG, PNG, WEBP, or GIF; maximum 8 MB).</small><label for="officerPhotoUrl">Photo URL</label><input id="officerPhotoUrl" type="url" placeholder="Uploaded photo URL appears here"></div>
 <div class="field"><label for="officerStatus">Display status</label><select id="officerStatus"><option value="published">Published — show on website</option><option value="draft">Draft — keep hidden</option></select></div>
 </div><div class="form-actions"><button class="btn primary" type="submit" id="saveOfficerBtn">Save officer</button><button class="btn ghost" type="button" id="cancelOfficerBtn">Clear form</button><span id="officerNotice" class="muted" aria-live="polite"></span></div></form></div>
-<div class="panel"><h2>Current officers</h2><div id="officerList" class="table-wrap"><div class="empty">Loading officers…</div></div></div>
+<div class="panel"><h2>Current officers and advisers</h2><div id="officerList" class="table-wrap"><div class="empty">Loading officers…</div></div></div>
 </section>
 <section id="view-activities" class="view hidden">
 <div class="page-head"><div><h1>Activities</h1><p>Add activity details and upload photos here. Choose which of the four public activity categories each post belongs to.</p></div></div>
