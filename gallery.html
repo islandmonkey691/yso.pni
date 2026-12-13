@@ -213,14 +213,13 @@ function makeCard(post){
 try{
  const galleryResult=await client.from("gallery").select("post_id,image_url,caption,alt_text,media_type,created_at,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(galleryResult.error)throw galleryResult.error;
- const activityResult=await client.from("content").select("title,summary,image_url,published_at,event_start,slug").eq("content_type","event").eq("status","published").not("image_url","is",null).order("published_at",{ascending:false,nullsFirst:false});
- if(activityResult.error)console.warn("YSO activity photos could not be loaded; showing gallery photos:",activityResult.error);
+ // Gallery records are the single source of truth for public photo visibility.
+ // Activity uploads already create linked gallery rows using post_id. Do not add
+ // a second copy from the content feed; publishing toggles the existing rows.
  const existing=galleryResult.data||[];
  const grouped=new Map();
  existing.forEach(item=>{const key=item.post_id||item.image_url;if(!grouped.has(key))grouped.set(key,{post_id:item.post_id||key,caption:item.caption,summary:item.summary,alt_text:item.alt_text,created_at:item.created_at,sort_order:item.sort_order,media:[]});grouped.get(key).media.push(item)});
- const posts=[...grouped.values()].map(post=>({...post,media:post.media.sort((a,b)=>(a.sort_order??0)-(b.sort_order??0))}));
- const activities=(activityResult.data||[]).filter(item=>(item.slug||"").startsWith("activity-")).map(item=>({post_id:"activity-"+item.slug,caption:item.title||"YSO activity",summary:item.summary||"Published YSO activity photo",alt_text:item.title||"YSO activity photo",created_at:item.published_at||item.event_start,sort_order:-1,media:[{image_url:item.image_url,media_type:"image",alt_text:item.title||"YSO activity photo"}]}));
- const all=[...activities,...posts].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ const all=[...grouped.values()].map(post=>({...post,media:post.media.sort((a,b)=>(a.sort_order??0)-(b.sort_order??0))})).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
  grid.replaceChildren();all.forEach(post=>grid.append(makeCard(post)));
  const sharedPost=location.hash.startsWith("#post=")?decodeURIComponent(location.hash.slice(6)):"";
  if(sharedPost){const match=all.find(post=>post.post_id===sharedPost||post.media.some(item=>item.image_url===sharedPost));if(match)openPost(match,false)}
