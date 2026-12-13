@@ -184,7 +184,36 @@ img,video,iframe{max-width:100%}
 /* Mobile main menu: one horizontal swipeable row */
 @media(max-width:760px){header .top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}.menu-btn{display:none!important}.nav,.nav.open{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;padding:10px 2px 12px!important;background:transparent!important;box-shadow:none!important;border:0!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important}.nav a{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:max-content!important;min-height:42px!important;padding:8px 14px!important;border:1px solid #ffffff30!important;border-radius:999px!important;text-align:center!important;white-space:nowrap!important;line-height:1.2!important;font-size:.86rem!important}.nav .nav-join{margin:0!important;min-height:42px!important}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/mobile-fit.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization seal" style="display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;border:2px solid var(--sand);border-radius:50%;background:#fff;padding:2px"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="about"><div class="wrap">
+<link rel="stylesheet" href="/assets/mobile-fit.css">
+<style id="about-values-mobile">
+@media (max-width: 640px) {
+  #about .values { width: 100%; min-width: 0; }
+  #about .values .stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100%;
+    align-items: stretch;
+  }
+  #about .values .stat {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #about .values .stat b,
+  #about .values .stat span {
+    display: block;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  #about .values .stat b { font-size: clamp(.82rem, 3.6vw, 1rem); }
+  #about .values .stat span { font-size: clamp(.7rem, 3vw, .85rem); }
+}
+</style>
+
+</head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization seal" style="display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;border:2px solid var(--sand);border-radius:50%;background:#fff;padding:2px"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="about"><div class="wrap">
 <div class="section-head"><div class="kicker">About YSO</div><h2>A community connected by Yap, united through service.</h2><p>Our story is rooted in the Yapese student community at the College of Micronesia-FSM, National Campus.</p></div>
 <div class="about-grid"><div class="about-copy"><h3>Who We Are</h3>
 <p>Yap Student Organization (YSO) represents and brings together Yapese students attending the College of Micronesia-FSM, especially here at the National Campus. Every Yapese student who is officially registered at the College is part of the wider Yapese student community. YSO provides a place for students to connect, support one another, share ideas, celebrate our identity, and make a positive difference.</p>
