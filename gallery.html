@@ -200,8 +200,8 @@ function makeCard(post){
  const card=document.createElement("article"),open=document.createElement("button"),copy=document.createElement("div"),heading=document.createElement("h3");
  open.type="button";open.className="gallery-open";open.setAttribute("aria-label","Open post: "+(post.caption||"YSO community moment"));
  const first=post.media[0];let media;
- if(first.media_type==="video"){media=document.createElement("video");media.src=first.image_url;media.muted=true;media.playsInline=true;media.preload="metadata";media.setAttribute("aria-label",first.alt_text||post.caption||"YSO activity video")}
- else{media=document.createElement("img");media.src=first.image_url;media.alt=first.alt_text||post.caption||"YSO activity photo";media.loading="lazy"}
+ if(first.media_type==="video"){media=document.createElement("video");media.src=first.image_url;media.muted=true;media.playsInline=true;media.preload="none";media.setAttribute("aria-label",first.alt_text||post.caption||"YSO activity video")}
+ else{media=document.createElement("img");media.src=first.image_url;media.alt=first.alt_text||post.caption||"YSO activity photo";media.loading="lazy";media.decoding="async"}
  if(post.media.length>1){const count=document.createElement("span");count.className="gallery-photo-count";count.textContent=post.media.length+" photos";open.append(media,count)}
  else open.append(media);
  heading.textContent=post.caption||"YSO community moment";open.append(heading);open.addEventListener("click",()=>openPost(post));
