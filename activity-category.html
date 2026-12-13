@@ -195,7 +195,7 @@ img,video,iframe{max-width:100%}
     gap:14px!important;width:100%!important;max-width:100%!important;min-width:0!important;
     margin:0!important;padding:13px!important;box-sizing:border-box!important;overflow:hidden
   }
-  .published-activity>img{
+  .activity-photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%;margin-bottom:8px}.activity-photo-strip img{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px}.activity-photo-count{display:block;color:#637f94;font-weight:700;margin:0 0 6px}.published-activity>img{
     display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
     min-height:0!important;max-height:52svh!important;object-fit:contain!important;
     object-position:center!important;margin:0 auto!important;border-radius:11px!important
@@ -245,14 +245,25 @@ else{
  kicker.textContent=selected.number+' · '+selected.tag;
  title.textContent=selected.title;description.textContent=selected.description;
  try{
-  const {data,error}=await ysoClient.from('content').select('title,summary,body,image_url,event_start,location,slug').eq('content_type','event').eq('status','published').like('slug','activity-'+category+'-%').order('event_start',{ascending:false,nullsFirst:false});
+  const {data,error}=await ysoClient.from('content').select('id,title,summary,body,image_url,event_start,location,slug').eq('content_type','event').eq('status','published').like('slug','activity-'+category+'-%').order('event_start',{ascending:false,nullsFirst:false});
   if(error)throw error;
   const items=data||[];count.textContent=items.length+' published '+(items.length===1?'activity':'activities');
   if(!items.length){empty('No published activities yet');}
   else{
+   const {data:attachedPhotos,error:photosError}=await ysoClient.from('gallery').select('post_id,image_url,sort_order').in('post_id',items.map(x=>x.id)).order('sort_order',{ascending:true});
+   if(photosError)throw photosError;
+   const photoMap=new Map();
+   (attachedPhotos||[]).forEach(photo=>{if(!photoMap.has(photo.post_id))photoMap.set(photo.post_id,[]);photoMap.get(photo.post_id).push(photo.image_url)});
    const nodes=items.map(item=>{
     const article=document.createElement('article');article.className='published-activity';article.id=item.slug||'';
-    if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.alt=item.title||'YSO activity photo';img.loading='lazy';article.append(img)}
+    const photos=photoMap.get(item.id)||[];
+    if(!photos.length&&item.image_url)photos.push(item.image_url);
+    if(photos.length){
+     const strip=document.createElement('div');strip.className='activity-photo-strip';
+     photos.forEach((url,index)=>{const img=document.createElement('img');img.src=url;img.alt=(item.title||'YSO activity')+' photo '+(index+1);img.loading='lazy';strip.append(img)});
+     article.append(strip);
+     if(photos.length>1){const total=document.createElement('small');total.className='activity-photo-count';total.textContent=photos.length+' photos';article.append(total)}
+    }
     const copy=document.createElement('div');copy.className='activity-copy';
     const h=document.createElement('h2');h.textContent=item.title||'YSO activity';copy.append(h);
     const meta=document.createElement('div');meta.className='activity-meta';
