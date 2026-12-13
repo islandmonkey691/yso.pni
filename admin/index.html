@@ -97,6 +97,32 @@
 .gallery-post-actions button[data-gallery-delete]{color:#b14c48}
 .gallery-post-actions .action-separator{color:#aab5b1;font-size:.75rem}
 
+
+/* Compact, organized admin gallery cards on phones */
+.gallery-grid{align-items:start;grid-auto-rows:max-content}
+.gallery-post{align-self:start}
+.gallery-post-media{aspect-ratio:16/10}
+.gallery-post-copy{padding:10px}
+.gallery-post-copy>strong{display:block;font-size:.94rem;line-height:1.3;overflow-wrap:anywhere}
+.gallery-post-copy p{font-size:.8rem;line-height:1.4;margin:4px 0}
+.gallery-post-thumbs{padding:0 10px 8px;gap:5px}
+.gallery-post-thumbs button{flex-basis:38px;width:38px;height:32px}
+.gallery-post-actions{gap:3px 7px;margin-top:7px;padding-top:7px}
+.gallery-post-actions button{font-size:.73rem;line-height:1.35}
+@media(max-width:600px){
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+ .gallery-post-copy{padding:8px}
+ .gallery-post-copy>strong{font-size:.86rem}
+ .gallery-post-copy p{font-size:.74rem;line-height:1.35}
+ .gallery-post-media .gallery-slide-btn{width:28px;height:28px;font-size:17px}
+ .gallery-post-media .gallery-count{right:6px;bottom:6px;font-size:.68rem;padding:3px 6px}
+ .gallery-post-thumbs{padding:0 8px 7px}
+ .gallery-post-thumbs button{flex-basis:32px;width:32px;height:28px}
+ .gallery-post-actions{gap:2px 6px}
+ .gallery-post-actions button{font-size:.69rem}
+ .gallery-post-actions .action-separator{font-size:.68rem}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
