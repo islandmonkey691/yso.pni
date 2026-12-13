@@ -218,7 +218,7 @@ import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 try{
  const [{data:photos,error:galleryError},{data:highlights,error:highlightError}]=await Promise.all([
-  ysoClient.from("gallery").select("image_url,caption,alt_text,media_type").eq("is_published",true).order("sort_order").order("created_at",{ascending:false}),
+  ysoClient.from("gallery").select("post_id,image_url,caption,alt_text,media_type,sort_order").eq("is_published",true).order("sort_order").order("created_at",{ascending:false}),
   ysoClient.from("gallery").select("image_url,caption,alt_text,media_type").eq("is_published",true).eq("is_highlight",true).order("sort_order").order("created_at",{ascending:false})
  ]);
  if(galleryError)throw galleryError;
@@ -226,7 +226,7 @@ try{
  const slides=document.getElementById("discoverSlides"),dots=document.getElementById("discoverDots");
  if(slides&&dots){
   slides.replaceChildren();dots.replaceChildren();
-  const featured=(highlights||[]).filter(photo=>photo.image_url);
+  const featured=[...new Map((highlights||[]).filter(photo=>photo.image_url).map(photo=>[photo.post_id||photo.image_url,photo])).values()];
   if(!featured.length){const empty=document.createElement("div");empty.className="discover-slide is-active";empty.innerHTML='<div class="discover-caption"><span class="kicker">Yap Student Organization</span><h1>YSO Highlights</h1><p>Featured photos and stories from our community will appear here soon.</p></div>';slides.append(empty)}
   else{
    let active=0,timer;
@@ -251,10 +251,14 @@ try{
  const grid=document.getElementById("publicGallery");
  if(grid){
   grid.replaceChildren();
-  (photos||[]).forEach(photo=>{
-   const card=document.createElement("article"),img=document.createElement("img"),copy=document.createElement("div"),heading=document.createElement("h3"),description=document.createElement("p");
-   img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity photo";img.loading="lazy";
-   copy.className="gallery-copy";heading.textContent=photo.caption||"YSO community moment";description.textContent=photo.alt_text||"A moment from the Yap Student Organization’s activities, culture, and community.";
+  const grouped=new Map();
+  (photos||[]).forEach(photo=>{const key=photo.post_id||photo.image_url;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(photo)});
+  grouped.forEach(items=>{
+   items.sort((a,b)=>(a.sort_order??0)-(b.sort_order??0));
+   const photo=items[0],card=document.createElement("article"),img=photo.media_type==="video"?document.createElement("video"):document.createElement("img"),copy=document.createElement("div"),heading=document.createElement("h3"),description=document.createElement("p");
+   img.src=photo.image_url;img.alt=photo.alt_text||photo.caption||"YSO activity media";img.loading="lazy";
+   if(photo.media_type==="video"){img.controls=true;img.playsInline=true}
+   copy.className="gallery-copy";heading.textContent=photo.caption||"YSO community moment";description.textContent=(photo.alt_text||"A moment from the Yap Student Organization’s activities, culture, and community.")+(items.length>1?" · "+items.length+" photos in this post":"");
    copy.append(heading,description);card.append(img,copy);grid.append(card);
   });
  }
