@@ -186,6 +186,21 @@ img,video,iframe{max-width:100%}
 
 /* Mobile main menu: one horizontal swipeable row */
 @media(max-width:760px){header .top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}.menu-btn{display:none!important}.nav,.nav.open{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;padding:10px 2px 12px!important;background:transparent!important;box-shadow:none!important;border:0!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important}.nav a{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:max-content!important;min-height:42px!important;padding:8px 14px!important;border:1px solid #ffffff30!important;border-radius:999px!important;text-align:center!important;white-space:nowrap!important;line-height:1.2!important;font-size:.86rem!important}.nav .nav-join{margin:0!important;min-height:42px!important}}
+
+/* Single in-card Discover link: prevent flex overflow on narrow phones */
+.event-link{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.event-link:after{
+ display:block;flex:0 1 auto;width:100%;max-width:100%;box-sizing:border-box;
+ min-width:0;margin:12px 0 0;text-align:left;white-space:normal;overflow-wrap:anywhere;
+}
+@media(max-width:680px){
+ .event-link{align-items:stretch;gap:10px;padding:14px;min-width:0}
+ .event-link:after{margin:10px 0 0;font-size:.78rem;line-height:1.35}
+ .event-category-copy{flex:1 1 100%;min-width:0;width:100%;overflow-wrap:anywhere}
+ .event-category-copy p,.event-category-copy h3{overflow-wrap:anywhere}
+ .event-latest-photo{max-width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mobile-fit.css"><!-- YSO activity-card single-link layout v2 -->
 </head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization seal" style="display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;border:2px solid var(--sand);border-radius:50%;background:#fff;padding:2px"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="leadership.html">Leadership</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="events" class="soft"><div class="wrap">
