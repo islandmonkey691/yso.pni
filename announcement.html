@@ -38,4 +38,6 @@ try{
  if(data.body)root.append(body);
  if(!data.summary&&!data.body){const empty=document.createElement("p");empty.textContent="No additional description was provided.";root.append(empty)}
 }catch(e){root.innerHTML="";const msg=document.createElement("p");msg.textContent=e.message||"This update could not be loaded.";root.append(msg)}
-</script></body></html>
+</script>
+<script type="module" src="/assets/analytics.js"></script>
+</body></html>
