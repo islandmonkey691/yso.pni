@@ -31,6 +31,7 @@ footer{background:#0b2938;color:#d8e8e5;padding:32px 0}.foot{display:flex;justif
 @media(max-width:680px){.top{min-height:70px}.menu-btn{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:15px 4% 20px;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:11px 4px;border-bottom:1px solid #ffffff20;font-size:.95rem}.nav .nav-join{margin-top:10px;text-align:center;border:0}.hero{padding:68px 0 70px}.hero h1{font-size:clamp(2.7rem,13vw,4.2rem)}section{padding:56px 0}.about-grid,.join-grid,.faq,.updates,.events{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.leaders{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.contact-band{align-items:flex-start;flex-direction:column;padding:27px}.event{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+ .post-read-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--ocean);font-size:.95rem;font-weight:800;text-decoration:none;line-height:1.4}.post-read-link:hover,.post-read-link:focus-visible{color:var(--navy);text-decoration:underline;text-underline-offset:4px}.post-read-link:after{content:"";display:none}
 /* Responsive desktop, tablet, and phone refinements */
 html{overflow-x:hidden}
 body{min-width:320px;overflow-x:hidden}
@@ -213,7 +214,7 @@ try{
   const top=document.createElement("div");top.className="update-top";top.innerHTML='<span class="dot"></span> '+(label[item.content_type]||"YSO update");
   const title=document.createElement("h3");title.textContent=item.title;
   const desc=document.createElement("p");desc.textContent=item.summary||item.body||"";
-  const link=document.createElement("a");link.className="btn";link.href="announcement.html?id="+encodeURIComponent(item.id);link.textContent="Read full description →";link.style.marginTop="16px";
+  const link=document.createElement("a");link.className="post-read-link";link.href="announcement.html?id="+encodeURIComponent(item.id);link.textContent="Read full description →";
   const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):"content:"+item.id);
   const share=createShareControl({title:item.title,url:"announcement.html?id="+encodeURIComponent(item.id),imageUrl:item.image_url||""});
   if(item.image_url){const img=document.createElement("img");img.src=item.image_url;img.alt=item.title;img.loading="lazy";img.style.cssText="width:100%;border-radius:12px;margin:10px 0;object-fit:cover;max-height:260px";card.append(top,img,title,desc,reaction,share,link)}else card.append(top,title,desc,reaction,share,link);
