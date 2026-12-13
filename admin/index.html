@@ -349,6 +349,20 @@ function renderGallery(items){
    '<div class="gallery-post-copy"><strong>'+esc(x.caption||'YSO media')+'</strong><p>'+esc(mediaLabel)+' · '+esc(x.alt_text||'')+'</p><p>'+galleryStatus+' '+highlightStatus+' '+homeStatus+'</p>'+
    '<div class="row-actions"><button class="btn ghost small" data-gallery-toggle="'+x.id+'" data-next="'+(!x.is_published)+'">'+(x.is_published?'Hide from gallery':'Publish to gallery')+'</button>'+(x.is_published?'<button class="btn ghost small" data-notify-gallery="'+x.id+'">Retry email</button>':'')+'<button class="btn gold small" data-gallery-highlight="'+x.id+'" data-next="'+(!x.is_highlight)+'" '+disabled+'>'+(x.is_highlight?'Remove Explore highlight':'Feature in Explore Highlights')+'</button><button class="btn gold small" data-gallery-home-slide="'+x.id+'" data-next="'+(!x.is_homepage_slide)+'" '+(disabled||isVideo?'disabled':'')+'>'+(x.is_homepage_slide?'Remove homepage slide':'Use in homepage slideshow')+'</button><button class="btn danger small" data-gallery-delete="'+x.id+'">Delete</button></div></div></article>';
  }).join(''):'<div class="empty" style="grid-column:1/-1">No photos or videos uploaded yet.</div>';
+ $('galleryGrid').querySelectorAll('[data-gallery-carousel]').forEach(carousel=>{
+  let startX=0;
+  carousel.addEventListener('touchstart',event=>{startX=event.changedTouches[0].clientX},{passive:true});
+  carousel.addEventListener('touchend',event=>{
+   const delta=event.changedTouches[0].clientX-startX;
+   if(Math.abs(delta)<40)return;
+   const card=carousel.closest('[data-gallery-post]'),slides=[...card.querySelectorAll('[data-gallery-slide]')];
+   let index=slides.findIndex(slide=>!slide.classList.contains('hidden'));
+   index=delta<0?(index+1)%slides.length:(index-1+slides.length)%slides.length;
+   slides.forEach((slide,i)=>slide.classList.toggle('hidden',i!==index));
+   card.querySelectorAll('[data-gallery-thumb]').forEach((thumb,i)=>thumb.classList.toggle('active',i===index));
+   const count=card.querySelector('[data-gallery-count]');if(count)count.textContent=(index+1)+' / '+slides.length;
+  },{passive:true});
+ });
 }
 async function readVideoDuration(file){
  return new Promise((resolve,reject)=>{
