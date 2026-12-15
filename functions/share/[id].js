@@ -54,7 +54,7 @@ export async function onRequest({ params, request }) {
     const title = post?.title || photos[0]?.caption || "YSO community post";
     const description = post?.summary || post?.body || photos[0]?.alt_text ||
       "A moment from the Yap Student Organization at the College of Micronesia–FSM.";
-    const image = photos[0]?.image_url || post?.image_url || "";
+    const image = photos.find(item => item.media_type !== "video")?.image_url || post?.image_url || photos[0]?.image_url || "";
     const canonical = new URL(`/share/${id}`, request.url).href;
     const media = [...photos];
     if (post?.image_url && !media.some(item => item.image_url === post.image_url)) {
