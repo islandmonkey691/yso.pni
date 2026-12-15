@@ -10,7 +10,6 @@ function escapeHtml(value = "") {
 function jsonHeaders(schema = "yso") {
   return {
     apikey: SUPABASE_KEY,
-    Authorization: `Bearer ${SUPABASE_KEY}`,
     "Accept-Profile": schema,
     "Content-Profile": schema,
     Accept: "application/json"
