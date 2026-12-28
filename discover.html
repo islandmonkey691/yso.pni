@@ -215,6 +215,7 @@ img,video,iframe{max-width:100%}
 </main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
+import {createShareControl} from "/assets/reactions.js";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 try{
  // One gallery request supplies both the public gallery and featured highlights.
@@ -235,7 +236,11 @@ try{
      const video=document.createElement("video");video.className="discover-highlight-video";video.dataset.src=photo.image_url;video.muted=true;video.loop=true;video.playsInline=true;video.preload="none";slide.append(video);
     }else slide.style.backgroundImage='url("'+photo.image_url.replace(/"/g,"%22")+'")';
     caption.className="discover-caption";eyebrow.className="kicker";eyebrow.textContent="YSO Highlights";heading.textContent=photo.caption||"YSO community highlight";description.textContent=photo.alt_text||"A highlighted moment from Yap Student Organization activities and community life.";
-    caption.append(eyebrow,heading,description);slide.append(caption);slides.append(slide);
+    caption.append(eyebrow,heading,description);
+    if(photo.post_id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(photo.post_id)){
+     caption.append(createShareControl({title:photo.caption||"YSO community highlight",url:location.origin+"/share/"+photo.post_id,imageUrl:photo.image_url||""}));
+    }
+    slide.append(caption);slides.append(slide);
     dot.type="button";dot.setAttribute("aria-label","Show highlight "+(index+1));dot.addEventListener("click",()=>{show(index);restart()});dots.append(dot);
     return {slide,dot};
    });

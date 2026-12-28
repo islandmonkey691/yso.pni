@@ -166,6 +166,17 @@ export function createReactionControl(targetKey) {
   return control;
 }
 
+function getCanonicalPostShareUrl(value) {
+  const parsed = new URL(value, location.href);
+  if (/^\\/share\\/[0-9a-f-]{36}$/i.test(parsed.pathname)) return parsed.href;
+  const id = parsed.searchParams.get("id") ||
+    (parsed.hash.startsWith("#post=") ? decodeURIComponent(parsed.hash.slice(6)) : "");
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+    return new URL("/share/" + encodeURIComponent(id), location.origin).href;
+  }
+  return parsed.href;
+}
+
 export function createShareControl({ title = "Yap Student Organization", url = location.href, imageUrl = "" } = {}) {
   const control = document.createElement("div");
   control.className = "yso-post-actions";
@@ -177,7 +188,7 @@ export function createShareControl({ title = "Yap Student Organization", url = l
   button.addEventListener("click", async event => {
     event.preventDefault();
     event.stopPropagation();
-    const shareUrl = new URL(url, location.href).href;
+    const shareUrl = getCanonicalPostShareUrl(url);
     try {
       if (navigator.share) {
         let payload = { url: shareUrl };
