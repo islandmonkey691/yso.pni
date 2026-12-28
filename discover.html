@@ -1,20 +1,20 @@
 <!doctype html>
 <!-- YSO production site: blue-and-white Student Life visual theme. -->
-<!-- Published from the main branch through Cloudflare Pages. --><html lang="en"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem("yso-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d49"><meta name="description" content="Home — Yap Student Organization (YSO).">
+<!-- Published from the main branch through Cloudflare Pages. --><html lang="en"><head><script>try{document.documentElement.dataset.theme=localStorage.getItem("yso-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082d49"><meta name="description" content="Explore highlights, photos, and stories from the Yap Student Organization at COM-FSM.">
 <link rel="canonical" href="https://yso.refaluwash.com/discover.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yap Student Organization">
 <meta property="og:url" content="https://yso.refaluwash.com/discover.html">
 <meta property="og:title" content="Explore YSO | Yap Student Organization">
-<meta property="og:description" content="Home — Yap Student Organization (YSO).">
+<meta property="og:description" content="Explore highlights, photos, and stories from the Yap Student Organization at COM-FSM.">
 <meta property="og:image" content="https://jreplsddaliwvrebkdwc.supabase.co/storage/v1/object/public/yso-media/gallery/1797047841364-48887f37-b58b-467f-8504-15806170ebfb.png">
 <meta property="og:image:secure_url" content="https://jreplsddaliwvrebkdwc.supabase.co/storage/v1/object/public/yso-media/gallery/1797047841364-48887f37-b58b-467f-8504-15806170ebfb.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Yap Student Organization homepage slideshow cover — COM-FSM Founding Day">
+<meta property="og:image:alt" content="Yap Student Organization at COM-FSM">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Explore YSO | Yap Student Organization">
-<meta name="twitter:description" content="Home — Yap Student Organization (YSO).">
+<meta name="twitter:description" content="Explore highlights, photos, and stories from the Yap Student Organization at COM-FSM.">
 <meta name="twitter:image" content="https://jreplsddaliwvrebkdwc.supabase.co/storage/v1/object/public/yso-media/gallery/1797047841364-48887f37-b58b-467f-8504-15806170ebfb.png"><title>Explore YSO | Yap Student Organization</title><style>
 :root{--navy:#082d49;--ocean:#126da7;--teal:#278bda;--foam:#e7f3ff;--sand:#e7c879;--coral:#75c8f4;--ink:#183b56;--muted:#637f94;--paper:#f2f8fd;--white:#fff;--line:#d8eaf7;--shadow:0 16px 40px #082d4912}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.skip{position:absolute;left:-999px;top:8px;background:white;padding:10px;z-index:20}.skip:focus{left:8px}
@@ -215,7 +215,6 @@ img,video,iframe{max-width:100%}
 </main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import {createShareControl} from "/assets/reactions.js";
 const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
 try{
  // One gallery request supplies both the public gallery and featured highlights.
@@ -236,11 +235,7 @@ try{
      const video=document.createElement("video");video.className="discover-highlight-video";video.dataset.src=photo.image_url;video.muted=true;video.loop=true;video.playsInline=true;video.preload="none";slide.append(video);
     }else slide.style.backgroundImage='url("'+photo.image_url.replace(/"/g,"%22")+'")';
     caption.className="discover-caption";eyebrow.className="kicker";eyebrow.textContent="YSO Highlights";heading.textContent=photo.caption||"YSO community highlight";description.textContent=photo.alt_text||"A highlighted moment from Yap Student Organization activities and community life.";
-    caption.append(eyebrow,heading,description);
-    if(photo.post_id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(photo.post_id)){
-     caption.append(createShareControl({title:photo.caption||"YSO community highlight",url:location.origin+"/share/"+photo.post_id,imageUrl:photo.image_url||""}));
-    }
-    slide.append(caption);slides.append(slide);
+    caption.append(eyebrow,heading,description);slide.append(caption);slides.append(slide);
     dot.type="button";dot.setAttribute("aria-label","Show highlight "+(index+1));dot.addEventListener("click",()=>{show(index);restart()});dots.append(dot);
     return {slide,dot};
    });
