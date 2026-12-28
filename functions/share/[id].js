@@ -103,9 +103,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:22px}
 <main><a class="back" href="/discover.html">← Back to YSO</a><article>
 <div class="kicker">YSO Community Post</div><h1>${escapeHtml(title)}</h1>
 ${meta ? `<div class="meta">${meta}</div>` : ""}
+${galleryHtml ? `<div class="photos">${galleryHtml}</div>` : ""}
 ${post?.summary ? `<p class="summary">${escapeHtml(post.summary)}</p>` : ""}
 ${body}
-${galleryHtml ? `<div class="photos">${galleryHtml}</div>` : ""}
 <a class="share" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}" target="_blank" rel="noopener">Share this post</a>
 </article></main><footer>Lead today. Shape tomorrow. · YSO</footer>
 </body></html>`;
