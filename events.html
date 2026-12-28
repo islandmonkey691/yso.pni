@@ -222,6 +222,20 @@ document.querySelectorAll('[data-activity-category]').forEach(card=>{
  card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
 });
 const categories={"community-service":["01","SERVICE","Community service & projects"],"cultural-performances":["02","CULTURE","Cultural performances & celebrations"],"college-events":["03","CAMPUS","College events & student activities"],"meetings-gatherings":["04","CONNECT","Meetings & member gatherings"]};
+// Add a working Share button to every category card immediately; do not depend on Supabase loading.
+const eventsCover=document.querySelector('meta[property="og:image"]')?.content||"";
+document.querySelectorAll('[data-activity-category]').forEach(card=>{
+ const category=card.dataset.activityCategory;
+ const copy=card.querySelector(':scope > div');
+ if(!copy || copy.querySelector('.yso-post-actions')) return;
+ const share=createShareControl({
+  title:categories[category]?.[2]||"YSO activities",
+  url:location.origin+'/activity-category?category='+encodeURIComponent(category),
+  imageUrl:eventsCover
+ });
+ share.style.marginTop='12px';
+ copy.append(share);
+});
 try{
  const {data,error}=await ysoClient.from("content").select("slug,title,image_url,published_at,event_start").eq("content_type","event").eq("status","published").order("published_at",{ascending:false,nullsFirst:false});
  if(error)throw error;
@@ -233,9 +247,7 @@ try{
   if(item?.image_url){const img=document.createElement('img');img.className='event-latest-photo';img.src=item.image_url;img.alt=(item.title||categories[category][2])+' — latest published activity';img.loading='lazy';copy.prepend(img)}
   const count=(data||[]).filter(x=>(x.slug||'').startsWith('activity-'+category+'-')).length;
   const note=document.createElement('small');note.style.cssText='display:block;margin-top:8px;color:var(--ocean);font-weight:800';note.textContent=count+' published '+(count===1?'activity':'activities');const p=copy.querySelector('p');if(p)p.append(note);
-  const share=createShareControl({title:item?.title||categories[category][2],url:location.origin+'/activity-category.html?category='+encodeURIComponent(category),imageUrl:item?.image_url||''});
-  share.style.marginTop='12px';
-  copy.append(share);
+
  });
 
 }catch(error){console.error('Could not load YSO activity counts',error)}
