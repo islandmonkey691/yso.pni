@@ -1,3 +1,4 @@
+// Share-page presentation: show the post photos before the announcement text.
 const SUPABASE_URL = "https://jreplsddaliwvrebkdwc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB";
 
