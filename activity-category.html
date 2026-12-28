@@ -219,13 +219,22 @@ img,video,iframe{max-width:100%}
 </main><dialog class="activity-detail" id="activityDetail" aria-labelledby="activityDetailTitle"><div class="activity-detail-top"><button class="activity-detail-close" id="activityDetailClose" type="button">Close ✕</button></div><div class="activity-detail-media"><button class="activity-detail-nav activity-detail-prev" id="activityDetailPrev" type="button" aria-label="Previous photo">‹</button><img id="activityDetailImage" alt=""><button class="activity-detail-nav activity-detail-next" id="activityDetailNext" type="button" aria-label="Next photo">›</button></div><div class="activity-detail-count" id="activityDetailCount" aria-live="polite"></div><div class="activity-detail-copy"><h2 id="activityDetailTitle"></h2><div class="activity-meta" id="activityDetailMeta"></div><p id="activityDetailSummary"></p><p id="activityDetailBody"></p></div></dialog>
 <footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
-import { createReactionControl, photoReactionKey, createShareControl } from "/assets/reactions.js";
-const ysoClient=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB",{db:{schema:"yso"}});
+const YSO_SUPABASE_URL="https://jreplsddaliwvrebkdwc.supabase.co";
+const YSO_PUBLISHABLE_KEY="sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB";
+async function ysoGet(table,query){
+ const url=new URL(YSO_SUPABASE_URL+"/rest/v1/"+table);
+ Object.entries(query).forEach(([key,value])=>url.searchParams.set(key,value));
+ const controller=new AbortController();
+ const timeout=window.setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(url,{headers:{apikey:YSO_PUBLISHABLE_KEY,Authorization:"Bearer "+YSO_PUBLISHABLE_KEY,"Accept-Profile":"yso"},credentials:"omit",signal:controller.signal});
+  if(!response.ok)throw new Error("YSO data request failed ("+response.status+"): "+await response.text());
+  return await response.json();
+ }finally{window.clearTimeout(timeout)}
+}
 const banner=document.querySelector(".category-hero");
 try{
- const {data:bannerPhotos,error:bannerError}=await ysoClient.from("gallery").select("image_url").eq("is_published",true).eq("media_type","image").eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
- if(bannerError)throw bannerError;
+ const bannerPhotos=await ysoGet("gallery",{select:"image_url",is_published:"eq.true",media_type:"eq.image",is_homepage_slide:"eq.true",order:"sort_order.asc,created_at.desc"});
  const images=(bannerPhotos||[]).map(photo=>photo.image_url).filter(Boolean);
  if(banner&&images.length){
   let current=0;
@@ -275,13 +284,10 @@ else{
  kicker.textContent=selected.number+' · '+selected.tag;
  title.textContent=selected.title;description.textContent=selected.description;
  try{
-  const {data,error}=await ysoClient.from('content').select('id,title,summary,body,image_url,event_start,location,slug').eq('content_type','event').eq('status','published').like('slug','activity-'+category+'-%').order('event_start',{ascending:false,nullsFirst:false});
-  if(error)throw error;
-  const items=data||[];count.textContent=items.length+' published '+(items.length===1?'activity':'activities');
+  const items=await ysoGet("content",{select:"id,title,summary,body,image_url,event_start,location,slug",content_type:"eq.event",status:"eq.published",slug:"like.activity-"+category+"-%",order:"event_start.desc.nullslast"});count.textContent=items.length+' published '+(items.length===1?'activity':'activities');
   if(!items.length){empty('No published activities yet');}
   else{
-   const {data:attachedPhotos,error:photosError}=await ysoClient.from('gallery').select('post_id,image_url,sort_order').in('post_id',items.map(x=>x.id)).order('sort_order',{ascending:true});
-   if(photosError)throw photosError;
+   const attachedPhotos=await ysoGet("gallery",{select:"post_id,image_url,sort_order",post_id:"in.("+items.map(x=>x.id).join(",")+")",order:"sort_order.asc"});
    const photoMap=new Map();
    (attachedPhotos||[]).forEach(photo=>{if(!photoMap.has(photo.post_id))photoMap.set(photo.post_id,[]);photoMap.get(photo.post_id).push(photo.image_url)});
    const nodes=items.map(item=>{
@@ -304,12 +310,21 @@ else{
     if(meta.childNodes.length)copy.append(meta);
     if(item.summary){const summary=document.createElement('p');summary.className='activity-summary';summary.textContent=item.summary;copy.append(summary)}
     if(item.body){const body=document.createElement('p');body.textContent=item.body;copy.append(body)}
-    const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):'activity:'+item.slug);
-    const share=createShareControl({title:item.title||'YSO activity',url:location.origin+location.pathname+'?category='+encodeURIComponent(category)+'#'+encodeURIComponent(item.slug||''),imageUrl:item.image_url||''});
-    copy.append(reaction,share);
     article.append(copy);return article;
    });
    list.replaceChildren(...nodes);
+   // Optional engagement controls load after the activity cards are visible.
+   try{
+    const {createReactionControl,photoReactionKey,createShareControl}=await import("/assets/reactions.js");
+    items.forEach(item=>{
+     const article=document.getElementById(item.slug||"");
+     const copy=article&&article.querySelector(".activity-copy");
+     if(!copy)return;
+     const reaction=createReactionControl(item.image_url?photoReactionKey(item.image_url):"activity:"+item.slug);
+     const share=createShareControl({title:item.title||"YSO activity",url:location.origin+location.pathname+"?category="+encodeURIComponent(category)+"#"+encodeURIComponent(item.slug||""),imageUrl:item.image_url||""});
+     copy.append(reaction,share);
+    });
+   }catch(engagementError){console.warn("YSO reactions and sharing are temporarily unavailable; activities remain visible.",engagementError)}
   }
  }catch(err){console.error('Unable to load published YSO activities',err);count.textContent='Activities could not be loaded';empty('We could not load this section right now')}
 }
