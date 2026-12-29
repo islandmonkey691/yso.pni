@@ -160,7 +160,7 @@ aside{background:#fff;border-color:var(--line)}
 <section id="loginScreen" class="login-wrap"><div class="login">
 <div class="brand"><img class="brand-logo" src="/assets/yso-logo.svg" alt="Yap Student Organization logo"><span>YAP STUDENT ORGANIZATION<small>WEBSITE PUBLISHING</small></span></div>
 <h1>Admin sign in</h1><p class="muted">Sign in with your authorized YSO administrator email and password.</p>
-<form id="loginForm" onsubmit="return false;"><label for="email">Administrator email</label><input id="email" type="email" placeholder="Enter administrator email" autocomplete="off" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn primary full" id="loginBtn" type="submit">Sign in</button></form>
+<form id="loginForm" onsubmit="return false;"><label for="email">Administrator email</label><input id="email" type="email" placeholder="Enter administrator email" autocomplete="off" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="btn primary full" id="loginBtn" type="button">Sign in</button></form>
 <button class="btn ghost full" type="button" id="resetPasswordBtn">Forgot password?</button>
 <div id="loginNotice" aria-live="polite"></div><p class="muted" style="font-size:.78rem;margin-top:20px">Private administrator area · YSO public website remains separate.</p>
 </div></section>
@@ -310,6 +310,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{db:{schema:'y
 const $=id=>document.getElementById(id);
 /* Bind both login actions immediately, before the rest of the dashboard initializes. */
 document.getElementById('loginForm')?.addEventListener('submit',sendLogin);
+document.getElementById('loginBtn')?.addEventListener('click',sendLogin);
 document.getElementById('resetPasswordBtn')?.addEventListener('click',async()=>{
  const email=document.getElementById('email')?.value.trim().toLowerCase()||'';
  if(email!==ADMIN_EMAIL){notice('loginNotice','Enter the authorized YSO administrator email first.',true);return}
