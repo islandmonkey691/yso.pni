@@ -95,6 +95,70 @@ h1,h2,h3,h4,h5,h6,strong,b,.eyebrow,.kicker,.section-label,.section-kicker,.stat
 p,li,label,small,.muted,.description,.subtitle,.card p{color:#31566f}
 .hero h1,.hero h2,.hero .eyebrow,.hero .kicker,.hero p,.discover-caption h1,.discover-caption h2,.discover-caption .kicker,.discover-caption p,.highlight h1,.highlight h2,.highlight h3,.highlight .eyebrow,.home-hero h1,.home-hero h2,.home-hero p,.hero-slide h1,.hero-slide h2,.hero-slide p{color:#fff!important}
 
+
+/* YSO Island Modern theme refinement — preserve all existing layout and behavior */
+:root{
+  --yso-navy:#082d49;
+  --yso-ocean:#168bff;
+  --yso-sky:#eaf5ff;
+  --yso-ink:#23445c;
+  --yso-white:#ffffff;
+  --yso-glass:rgba(255,255,255,.18);
+}
+html{scroll-behavior:smooth}
+body{color:var(--yso-ink)}
+h1,h2,h3,h4,h5,h6,
+.section-title,.section-heading,.page-title{
+  color:var(--yso-navy)!important;
+  letter-spacing:.01em;
+}
+p,li,label,small,.description,.subtitle,.muted{color:var(--yso-ink)}
+a:not(.button):not(.btn){text-underline-offset:3px}
+header,footer{background:var(--yso-ocean)!important}
+header a,footer a{transition:color .18s ease,opacity .18s ease}
+header .nav a{color:var(--yso-navy)!important}
+header .nav a:hover,footer a:hover{opacity:.82}
+.card,.panel,.content-card,.feature-card,.gallery-grid article{
+  border-radius:16px;
+}
+.card,.panel,.content-card,.feature-card{
+  border-color:rgba(8,45,73,.12);
+  box-shadow:0 8px 24px rgba(8,45,73,.07);
+}
+button:not(.menu-btn):not(.discover-dots button):not(.discover-arrow),
+.btn,.button,a.btn,a.button{
+  border-radius:999px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.hero a.button{
+  background:rgba(255,255,255,.18)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+  backdrop-filter:blur(14px) saturate(150%)!important;
+}
+.explore-menu-links a{
+  background:rgba(255,255,255,.20)!important;
+  color:var(--yso-navy)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+}
+.explore-menu-links a:hover{
+  background:rgba(255,255,255,.38)!important;
+  color:var(--yso-navy)!important;
+}
+.hero h1,.hero h2,.hero .eyebrow,.hero .kicker,.hero p,
+.discover-caption h1,.discover-caption h2,.discover-caption .kicker,.discover-caption p,
+.highlight h1,.highlight h2,.highlight h3,.highlight .eyebrow,
+.home-hero h1,.home-hero h2,.home-hero p,
+.hero-slide h1,.hero-slide h2,.hero-slide p{color:#fff!important}
+:focus-visible{outline:3px solid var(--yso-ocean);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style><link rel="stylesheet" href="/assets/mobile-fit.css"></head><body>
 <header><div class="wrap"><a class="brand" href="index.html">YAP STUDENT ORGANIZATION</a></div></header>
 <main><section class="hero"><div class="wrap"><div class="eyebrow">Connect · Lead · Serve</div><h1>Get Involved</h1><p>Want to connect with Yap Student Organization? Choose how you would like to reach us or follow our community updates.</p><a class="back" href="contact.html">← Back to Contact</a></div></section>
