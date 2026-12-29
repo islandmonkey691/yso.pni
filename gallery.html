@@ -239,12 +239,12 @@ const client=createClient("https://jreplsddaliwvrebkdwc.supabase.co","sb_publish
 const grid=document.getElementById("publicGallery");
 const banner=document.querySelector(".hero");
 try{
- const {data:bannerPhotos,error:bannerError}=await client.from("gallery").select("image_url,media_type").eq("is_published",true).eq("is_homepage_slide",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ const {data:bannerPhotos,error:bannerError}=await client.from("gallery").select("image_url,media_type,is_highlight,is_homepage_slide").eq("is_published",true).or("is_highlight.eq.true,is_homepage_slide.eq.true").order("sort_order",{ascending:true}).order("created_at",{ascending:false});
  if(bannerError)throw bannerError;
  const images=(bannerPhotos||[]).filter(photo=>photo.media_type!=="video").map(photo=>photo.image_url).filter(Boolean);
  if(banner&&images.length){
   let current=0;
-  const setBanner=()=>{banner.style.backgroundImage='linear-gradient(90deg,rgba(3,24,42,.72),rgba(3,31,51,.42)),url("'+images[current].replace(/"/g,"%22")+'")';banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
+  const setBanner=()=>{banner.style.setProperty("background-image",'linear-gradient(90deg,rgba(3,24,42,.72),rgba(3,31,51,.42)),url("'+images[current].replace(/"/g,"%22")+'")',"important");banner.style.backgroundSize="cover";banner.style.backgroundPosition="center"};
   setBanner();
   if(images.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{current=(current+1)%images.length;setBanner()},5500);
  }
