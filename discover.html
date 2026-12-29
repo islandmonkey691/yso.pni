@@ -212,6 +212,51 @@ img,video,iframe{max-width:100%}
 .semester-stat-foot strong{color:var(--ocean)}
 @media(max-width:760px){.semester-stats{padding:48px 0 54px}.semester-stats-grid{grid-template-columns:1fr;gap:12px}.semester-stat-card{padding:20px}.semester-stat-number{font-size:2.8rem}}
 
+
+/* Light-blue header/footer with subtle Yap-inspired geometric trim.
+   Decorative treatment only: existing structure and navigation stay unchanged. */
+header{
+  background:#bfe8f7;
+  color:#103d59;
+  box-shadow:0 5px 22px rgba(8,45,73,.12);
+  border-bottom:1px solid #8bc8e2;
+  position:sticky;
+}
+header .brand{color:#103d59}
+header .brand small{color:#286783}
+header .brand-logo{border-color:#d4ad58}
+header:after{
+  content:"";
+  display:block;
+  height:9px;
+  background-color:#a8d9ed;
+  background-image:
+    repeating-linear-gradient(135deg,transparent 0 7px,rgba(16,83,112,.34) 7px 9px,transparent 9px 16px),
+    repeating-linear-gradient(45deg,transparent 0 13px,rgba(212,173,88,.72) 13px 15px,transparent 15px 26px);
+  border-top:1px solid rgba(16,83,112,.18);
+}
+footer{
+  position:relative;
+  overflow:hidden;
+  background:#bfe8f7;
+  color:#103d59;
+  border-top:1px solid #8bc8e2;
+  padding-top:42px;
+}
+footer:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:9px;
+  background-color:#a8d9ed;
+  background-image:
+    repeating-linear-gradient(135deg,transparent 0 7px,rgba(16,83,112,.34) 7px 9px,transparent 9px 16px),
+    repeating-linear-gradient(45deg,transparent 0 13px,rgba(212,173,88,.72) 13px 15px,transparent 15px 26px);
+}
+footer .foot{position:relative}
+footer .foot small{color:#286783}
+footer .foot a{color:#174f70;text-decoration:underline;text-decoration-color:#d4ad58;text-underline-offset:3px}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mobile-fit.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="YSO seal"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header><main id="main"><section class="discover-banner" id="highlights" aria-label="YSO featured highlights"><div class="discover-slides" id="discoverSlides"><div class="discover-slide is-active"><div class="discover-caption"><span class="kicker">Yap Student Organization</span><h1>YSO Highlights</h1><p>Featured photos and stories from our community will appear here.</p></div></div></div><button class="discover-arrow prev" id="discoverPrev" type="button" aria-label="Previous highlight">‹</button><button class="discover-arrow next" id="discoverNext" type="button" aria-label="Next highlight">›</button><div class="discover-dots" id="discoverDots"></div></section>
 <section class="explore-menu-strip" id="explore-menus" aria-label="Explore YSO menus">
