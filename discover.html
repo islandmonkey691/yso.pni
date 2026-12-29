@@ -196,6 +196,22 @@ img,video,iframe{max-width:100%}
 
 /* Mobile main menu: one horizontal swipeable row */
 @media(max-width:760px){.explore-menu-strip{padding:10px 0!important;overflow:hidden!important}.explore-menu-links{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;max-width:100%!important;padding:6px 2px 10px!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;overscroll-behavior-x:contain!important}.explore-menu-links a{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:8px 14px!important;border:1px solid var(--line)!important;border-radius:999px!important;white-space:nowrap!important}}
+
+/* Fall 2026 YSO semester statistics */
+.semester-stats{padding:64px 0 72px;background:linear-gradient(145deg,#f2f8fd,#e7f3ff)}
+.semester-stats .section-head{text-align:center;margin:0 auto 30px}
+.semester-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.semester-stat-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.semester-stat-top{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800}
+.semester-stat-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--foam);color:var(--ocean);font-size:1.35rem}
+.semester-stat-number{display:block;margin:18px 0 2px;color:var(--navy);font-size:clamp(2.5rem,5vw,3.6rem);font-weight:900;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.semester-stat-label{color:var(--muted);font-size:.9rem}
+.semester-stat-track{height:9px;margin-top:22px;background:#e8f1f7;border-radius:99px;overflow:hidden}
+.semester-stat-fill{height:100%;width:var(--bar-width);background:linear-gradient(90deg,var(--ocean),var(--coral));border-radius:99px}
+.semester-stat-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font-size:.76rem}
+.semester-stat-foot strong{color:var(--ocean)}
+@media(max-width:760px){.semester-stats{padding:48px 0 54px}.semester-stats-grid{grid-template-columns:1fr;gap:12px}.semester-stat-card{padding:20px}.semester-stat-number{font-size:2.8rem}}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mobile-fit.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="YSO seal"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header><main id="main"><section class="discover-banner" id="highlights" aria-label="YSO featured highlights"><div class="discover-slides" id="discoverSlides"><div class="discover-slide is-active"><div class="discover-caption"><span class="kicker">Yap Student Organization</span><h1>YSO Highlights</h1><p>Featured photos and stories from our community will appear here.</p></div></div></div><button class="discover-arrow prev" id="discoverPrev" type="button" aria-label="Previous highlight">‹</button><button class="discover-arrow next" id="discoverNext" type="button" aria-label="Next highlight">›</button><div class="discover-dots" id="discoverDots"></div></section>
 <section class="explore-menu-strip" id="explore-menus" aria-label="Explore YSO menus">
@@ -210,6 +226,39 @@ img,video,iframe{max-width:100%}
       <a href="contact.html">Contact</a>
       <a href="about.html">About Us</a>
     </nav>
+  </div>
+</section>
+
+<section class="semester-stats" id="semester-statistics" aria-labelledby="semester-stats-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Our semester at a glance</span>
+      <h2 id="semester-stats-title">YSO Semester Statistics</h2>
+      <p>Celebrating the activities, participation, and achievements of our members.</p>
+    </div>
+    <div class="semester-stats-grid">
+      <article class="semester-stat-card" aria-label="8 completed activities in Fall 2026">
+        <div class="semester-stat-top"><span class="semester-stat-icon" aria-hidden="true">▦</span><span>Completed Activities</span></div>
+        <strong class="semester-stat-number">8</strong>
+        <span class="semester-stat-label">Activities completed</span>
+        <div class="semester-stat-track" role="img" aria-label="8 completed activities"><div class="semester-stat-fill" style="--bar-width:15%"></div></div>
+        <div class="semester-stat-foot"><span>Fall 2026</span><strong>8 total</strong></div>
+      </article>
+      <article class="semester-stat-card" aria-label="54 YSO members in Fall 2026">
+        <div class="semester-stat-top"><span class="semester-stat-icon" aria-hidden="true">♧</span><span>YSO Members</span></div>
+        <strong class="semester-stat-number">54</strong>
+        <span class="semester-stat-label">Total members</span>
+        <div class="semester-stat-track" role="img" aria-label="54 members"><div class="semester-stat-fill" style="--bar-width:100%"></div></div>
+        <div class="semester-stat-foot"><span>Fall 2026</span><strong>54 total</strong></div>
+      </article>
+      <article class="semester-stat-card" aria-label="5 graduates in Fall 2026">
+        <div class="semester-stat-top"><span class="semester-stat-icon" aria-hidden="true">◇</span><span>YSO Graduates</span></div>
+        <strong class="semester-stat-number">5</strong>
+        <span class="semester-stat-label">Members graduated</span>
+        <div class="semester-stat-track" role="img" aria-label="5 graduates"><div class="semester-stat-fill" style="--bar-width:9.3%"></div></div>
+        <div class="semester-stat-foot"><span>Fall 2026</span><strong>5 total</strong></div>
+      </article>
+    </div>
   </div>
 </section>
 </main><footer><div class="wrap foot"><div><strong>Yap Student Organization (YSO)</strong><br><small>A student community built on connection, leadership, and service.</small></div><div><strong>Lead today. Shape tomorrow.</strong><br><small><a href="index.html">Back to home ↑</a></small></div></div></footer>
