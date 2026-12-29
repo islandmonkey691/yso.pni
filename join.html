@@ -244,6 +244,26 @@ h1,h2,h3,h4,h5,h6,strong,b,.eyebrow,.kicker,.section-label,.section-kicker,.stat
 p,li,label,small,.muted,.description,.subtitle,.card p{color:#31566f}
 .hero h1,.hero h2,.hero .eyebrow,.hero .kicker,.hero p,.discover-caption h1,.discover-caption h2,.discover-caption .kicker,.discover-caption p,.highlight h1,.highlight h2,.highlight h3,.highlight .eyebrow,.home-hero h1,.home-hero h2,.home-hero p,.hero-slide h1,.hero-slide h2,.hero-slide p{color:#fff!important}
 
+
+/* YSO Island Modern theme refinement — preserve all existing layout and behavior */
+:root{--yso-navy:#082d49;--yso-ocean:#168bff;--yso-sky:#eaf5ff;--yso-ink:#23445c;--yso-white:#fff;--yso-glass:rgba(255,255,255,.18)}
+html{scroll-behavior:smooth}body{color:var(--yso-ink)}
+h1,h2,h3,h4,h5,h6,.section-title,.section-heading,.page-title{color:var(--yso-navy)!important;letter-spacing:.01em}
+p,li,label,small,.description,.subtitle,.muted{color:var(--yso-ink)}
+a:not(.button):not(.btn){text-underline-offset:3px}
+header,footer{background:var(--yso-ocean)!important}
+header .nav a{color:var(--yso-navy)!important}
+header .nav a:hover,footer a:hover{opacity:.82}
+.card,.panel,.content-card,.feature-card,.gallery-grid article{border-radius:16px}
+.card,.panel,.content-card,.feature-card{border-color:rgba(8,45,73,.12);box-shadow:0 8px 24px rgba(8,45,73,.07)}
+button:not(.menu-btn):not(.discover-dots button):not(.discover-arrow),.btn,.button,a.btn,a.button{border-radius:999px;font-weight:600;letter-spacing:.01em}
+.hero a.button{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(14px) saturate(150%)!important;backdrop-filter:blur(14px) saturate(150%)!important}
+.explore-menu-links a{background:rgba(255,255,255,.20)!important;color:var(--yso-navy)!important;border:1px solid rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(12px) saturate(145%)!important;backdrop-filter:blur(12px) saturate(145%)!important}
+.explore-menu-links a:hover{background:rgba(255,255,255,.38)!important;color:var(--yso-navy)!important}
+.hero h1,.hero h2,.hero .eyebrow,.hero .kicker,.hero p,.discover-caption h1,.discover-caption h2,.discover-caption .kicker,.discover-caption p,.highlight h1,.highlight h2,.highlight h3,.highlight .eyebrow,.home-hero h1,.home-hero h2,.home-hero p,.hero-slide h1,.hero-slide h2,.hero-slide p{color:#fff!important}
+:focus-visible{outline:3px solid var(--yso-ocean);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mobile-fit.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">YSO</span><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a><button class="menu-btn" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="discover.html">Explore YSO</a><a href="leadership.html">Leadership</a><a href="events.html">Activities</a><a href="updates.html">Announcements</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a href="about.html">About Us</a></nav></div></header><main id="main"><section id="join" class="soft"><div class="wrap">
 <div class="section-head"><div class="kicker">Membership &amp; involvement</div><h2>Your voice belongs here.</h2><p>Become part of the community and help make YSO activities welcoming, meaningful, and student-driven.</p></div>
