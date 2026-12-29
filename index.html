@@ -38,6 +38,65 @@ p{font-size:clamp(1rem,2.1vw,1.3rem);line-height:1.6;max-width:700px;margin:0 au
 .button:hover{transform:translateY(-2px);filter:brightness(1.05)}
 @media(max-width:600px){.hero-logo{width:min(150px,40vw);margin-bottom:20px}.hero{padding:28px 20px}h1{font-size:clamp(3.2rem,16vw,5.5rem)}.eyebrow{font-size:.68rem;letter-spacing:.13em}.button{width:min(100%,260px);min-height:50px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.button{transition:none}}
+
+/* YSO site-wide white and light-blue theme with subtle Yap-inspired geometric trim */
+:root{
+  --navy:#174b68;
+  --ocean:#4b9fc5;
+  --teal:#79c5e2;
+  --foam:#eaf7fc;
+  --sand:#d4ad58;
+  --coral:#8bcde7;
+  --ink:#183b50;
+  --muted:#607d8d;
+  --paper:#ffffff;
+  --white:#ffffff;
+  --line:#d6ebf5;
+  --shadow:0 16px 40px rgba(23,75,104,.08);
+}
+body{background:#fff;color:#183b50}
+header{
+  background:#bfe8f7!important;
+  color:#103d59!important;
+  box-shadow:0 5px 22px rgba(8,45,73,.12)!important;
+  border-bottom:1px solid #8bc8e2;
+}
+header .brand,header .brand span{color:#103d59!important}
+header .brand small{color:#286783!important}
+header .brand-logo{border-color:#d4ad58!important}
+header .nav a,header nav a{color:#174f70!important}
+header .nav a:hover,header .nav a:focus,header nav a:hover,header nav a:focus{color:#986f20!important}
+header .nav .nav-join,header nav .nav-join{background:#d4ad58!important;color:#103d59!important}
+header .menu-btn{color:#174f70!important;border-color:#4b9fc5!important}
+header:after{
+  content:"";display:block;height:9px;
+  background-color:#a8d9ed;
+  background-image:
+    repeating-linear-gradient(135deg,transparent 0 7px,rgba(16,83,112,.34) 7px 9px,transparent 9px 16px),
+    repeating-linear-gradient(45deg,transparent 0 13px,rgba(212,173,88,.72) 13px 15px,transparent 15px 26px);
+  border-top:1px solid rgba(16,83,112,.18);
+}
+footer{
+  position:relative;overflow:hidden;
+  background:#bfe8f7!important;color:#103d59!important;
+  border-top:1px solid #8bc8e2;
+  padding-top:42px;
+}
+footer:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:9px;
+  background-color:#a8d9ed;
+  background-image:
+    repeating-linear-gradient(135deg,transparent 0 7px,rgba(16,83,112,.34) 7px 9px,transparent 9px 16px),
+    repeating-linear-gradient(45deg,transparent 0 13px,rgba(212,173,88,.72) 13px 15px,transparent 15px 26px);
+}
+footer .foot,footer .wrap{position:relative}
+footer small,footer .foot small{color:#286783!important}
+footer a{color:#174f70!important;text-decoration-color:#d4ad58!important}
+section.soft,.soft{background:#eaf7fc}
+.card,.update,.event,.leader,.join-card,.faq details,.gallery-grid article{
+  border-color:#d6ebf5;
+}
+
 </style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Yap Student Organization","alternateName":["YSO","Yap Student Organization COM-FSM"],"url":"https://yso.refaluwash.com/","inLanguage":"en"},{"@context":"https://schema.org","@type":"Organization","name":"Yap Student Organization","alternateName":["YSO","Yap Student Organization at COM-FSM"],"url":"https://yso.refaluwash.com/","logo":"https://yso.refaluwash.com/assets/yso-logo.svg","email":"yso@comfsm.edu.fm","description":"Official website of the Yap Student Organization (YSO) at the College of Micronesia–FSM. A student organization bringing Yapese students together through culture, friendship, leadership, community service, and campus activities."}]</script>
 <link rel="stylesheet" href="/assets/mobile-fit.css"></head>
