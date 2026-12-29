@@ -575,6 +575,30 @@ button:not(.menu-btn):not(.discover-dots button):hover{
   background:#10466b!important;color:#fff!important;border-color:#10466b!important;
 }
 
+
+/* Discover YSO menu links: translucent glass-style pill buttons */
+.explore-menu-strip{
+  background:#168BFF!important;
+  border-bottom:1px solid rgba(255,255,255,.3)!important;
+}
+.explore-menu-links{gap:12px!important;padding:7px 2px!important}
+.explore-menu-links a{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:44px;padding:9px 19px!important;
+  color:#082d49!important;background:rgba(255,255,255,.19)!important;
+  border:1px solid rgba(255,255,255,.52)!important;border-radius:999px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 16px rgba(8,45,73,.12)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  text-decoration:none!important;transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.explore-menu-links a:hover,.explore-menu-links a:focus-visible,.explore-menu-links a[aria-current=page]{
+  color:#082d49!important;background:rgba(255,255,255,.38)!important;
+  border-color:rgba(255,255,255,.82)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 20px rgba(8,45,73,.18)!important;
+  transform:translateY(-1px);border-bottom-color:rgba(255,255,255,.82)!important;
+}
+@media(max-width:760px){.explore-menu-strip{padding:10px 0!important}.explore-menu-links{gap:9px!important}.explore-menu-links a{min-height:42px;padding:8px 15px!important;font-size:.86rem!important}}
+
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mobile-fit.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap top"><a class="brand" href="index.html"><img class="brand-logo" src="/assets/yso-logo.svg" alt="YSO seal"><span>YAP STUDENT ORGANIZATION<small>CONNECT · LEAD · SERVE</small></span></a></div></header><main id="main"><section class="discover-banner" id="highlights" aria-label="YSO featured highlights"><div class="discover-slides" id="discoverSlides"><div class="discover-slide is-active"><div class="discover-caption"><span class="kicker">Yap Student Organization</span><h1>YSO Highlights</h1><p>Featured photos and stories from our community will appear here.</p></div></div></div><button class="discover-arrow prev" id="discoverPrev" type="button" aria-label="Previous highlight">‹</button><button class="discover-arrow next" id="discoverNext" type="button" aria-label="Next highlight">›</button><div class="discover-dots" id="discoverDots"></div></section>
 <section class="explore-menu-strip" id="explore-menus" aria-label="Explore YSO menus">
