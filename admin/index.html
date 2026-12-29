@@ -288,15 +288,19 @@ aside{background:#fff;border-color:var(--line)}
 </section>
 <section id="view-settings" class="view hidden"><div class="page-head"><div><h1>Site settings</h1><p>Update contact information and social links stored for the website.</p></div></div><div class="panel"><form id="settingsForm" class="editor-grid"><div class="field"><label for="settingEmail">Public contact email</label><input id="settingEmail" type="email" placeholder="yso@example.org"></div><div class="field"><label for="settingPhone">Contact phone (optional)</label><input id="settingPhone" placeholder="Phone number"></div><div class="field"><label for="settingFacebook">Facebook URL</label><input id="settingFacebook" type="url" placeholder="https://facebook.com/…"></div><div class="field"><label for="settingInstagram">Instagram URL</label><input id="settingInstagram" type="url" placeholder="https://instagram.com/…"></div><div class="field fullrow"><label for="settingHomeHeadline">Homepage headline</label><textarea id="settingHomeHeadline" rows="3" placeholder="One community.\nMany voices.\nA brighter future."></textarea></div><div class="field fullrow"><label for="settingHomeIntro">Homepage introduction</label><textarea id="settingHomeIntro"></textarea></div><div class="field"><label for="settingTagline">Homepage tagline</label><input id="settingTagline" placeholder="LEAD TODAY. SHAPE TOMORROW."></div><div class="field fullrow"><label for="settingAbout">Short website introduction</label><textarea id="settingAbout"></textarea></div><div class="field fullrow"><button class="btn primary">Save site settings</button><span id="settingsNotice" class="muted"></span></div></form></div></section>
 </main></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* If jsDelivr is blocked or unavailable, load the same official SDK from unpkg before app startup. */
-if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>');
-}
-</script>
 <script>
 (async()=>{
+const loadSupabaseSdk=src=>new Promise((resolve,reject)=>{
+ const script=document.createElement('script');
+ script.src=src;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load '+src));
+ document.head.appendChild(script);
+});
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+ try { await loadSupabaseSdk('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'); } catch (_) {}
+}
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+ try { await loadSupabaseSdk('https://unpkg.com/@supabase/supabase-js@2'); } catch (_) {}
+}
 if (!window.supabase || typeof window.supabase.createClient !== 'function') {
  const box=document.getElementById('loginNotice');
  if(box){box.textContent='The YSO sign-in service could not load. Please check your internet connection or browser content blocker, then reload.';box.className='notice error';}
