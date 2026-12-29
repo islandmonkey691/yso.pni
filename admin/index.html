@@ -290,7 +290,18 @@ aside{background:#fff;border-color:var(--line)}
 </main></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* If jsDelivr is blocked or unavailable, load the same official SDK from unpkg before app startup. */
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>');
+}
+</script>
+<script>
 (async()=>{
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+ const box=document.getElementById('loginNotice');
+ if(box){box.textContent='The YSO sign-in service could not load. Please check your internet connection or browser content blocker, then reload.';box.className='notice error';}
+ throw new Error('Supabase JavaScript client failed to load from both CDNs.');
+}
 const { createClient } = window.supabase;
 const SUPABASE_URL='https://jreplsddaliwvrebkdwc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB';
