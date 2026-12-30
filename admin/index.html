@@ -288,6 +288,80 @@ aside{background:#fff;border-color:var(--line)}
 </section>
 <section id="view-settings" class="view hidden"><div class="page-head"><div><h1>Site settings</h1><p>Update contact information and social links stored for the website.</p></div></div><div class="panel"><form id="settingsForm" class="editor-grid"><div class="field"><label for="settingEmail">Public contact email</label><input id="settingEmail" type="email" placeholder="yso@example.org"></div><div class="field"><label for="settingPhone">Contact phone (optional)</label><input id="settingPhone" placeholder="Phone number"></div><div class="field"><label for="settingFacebook">Facebook URL</label><input id="settingFacebook" type="url" placeholder="https://facebook.com/…"></div><div class="field"><label for="settingInstagram">Instagram URL</label><input id="settingInstagram" type="url" placeholder="https://instagram.com/…"></div><div class="field fullrow"><label for="settingHomeHeadline">Homepage headline</label><textarea id="settingHomeHeadline" rows="3" placeholder="One community.\nMany voices.\nA brighter future."></textarea></div><div class="field fullrow"><label for="settingHomeIntro">Homepage introduction</label><textarea id="settingHomeIntro"></textarea></div><div class="field"><label for="settingTagline">Homepage tagline</label><input id="settingTagline" placeholder="LEAD TODAY. SHAPE TOMORROW."></div><div class="field fullrow"><label for="settingAbout">Short website introduction</label><textarea id="settingAbout"></textarea></div><div class="field fullrow"><button class="btn primary">Save site settings</button><span id="settingsNotice" class="muted"></span></div></form></div></section>
 </main></div></div>
+<script>
+/* Keep the sign-in and recovery controls working even if the dashboard SDK module fails to load. */
+(() => {
+  const PROJECT_URL = 'https://jreplsddaliwvrebkdwc.supabase.co';
+  const API_KEY = 'sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB';
+  const ADMIN_EMAIL = 'stepmara@comfsm.edu.fm';
+  const SESSION_KEY = 'sb-jreplsddaliwvrebkdwc-auth-token';
+  const byId = id => document.getElementById(id);
+  const show = (message, isError = false) => {
+    const el = byId('loginNotice');
+    if (el) { el.textContent = message; el.className = isError ? 'notice error' : 'notice'; }
+  };
+  const setBusy = (button, busy, text) => {
+    if (!button) return;
+    button.disabled = busy;
+    if (text) button.textContent = text;
+  };
+  document.addEventListener('submit', async event => {
+    if (event.target?.id !== 'loginForm') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const email = (byId('email')?.value || '').trim().toLowerCase();
+    const password = byId('password')?.value || '';
+    const button = byId('loginBtn');
+    if (email !== ADMIN_EMAIL) { show('This email is not on the YSO administrator list.', true); return; }
+    if (!password) { show('Enter your password to continue.', true); return; }
+    setBusy(button, true, 'Signing in…');
+    show('Connecting securely to YSO administrator sign-in…');
+    try {
+      const response = await fetch(PROJECT_URL + '/auth/v1/token?grant_type=password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: API_KEY },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.msg || data.message || data.error_description || 'Sign-in failed. Check your email and password.');
+      if (!data.access_token || !data.refresh_token || !data.user) throw new Error('Sign-in returned an incomplete session. Please try again.');
+      const expiresIn = Number(data.expires_in || 3600);
+      const session = { ...data, expires_at: Math.floor(Date.now() / 1000) + expiresIn };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      show('Sign-in successful. Opening your YSO dashboard…');
+      location.reload();
+    } catch (error) {
+      show(error?.message || 'Could not sign in. Please try again.', true);
+      setBusy(button, false, 'Sign in');
+    }
+  }, true);
+  document.addEventListener('click', async event => {
+    const button = event.target?.closest?.('#resetPasswordBtn');
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const email = (byId('email')?.value || '').trim().toLowerCase();
+    if (email !== ADMIN_EMAIL) { show('Enter the authorized YSO administrator email first.', true); return; }
+    setBusy(button, true, 'Sending…');
+    show('Requesting a password reset email…');
+    try {
+      const redirect = encodeURIComponent(location.origin + '/admin/');
+      const response = await fetch(PROJECT_URL + '/auth/v1/recover?redirect_to=' + redirect, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: API_KEY },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.msg || data.message || 'Password reset could not be requested. Please try again.');
+      show('If this administrator email is registered, a password reset link has been sent. Check your inbox.');
+    } catch (error) {
+      show(error?.message || 'Could not request a password reset. Please try again.', true);
+    } finally {
+      setBusy(button, false, 'Forgot password?');
+    }
+  }, true);
+})();
+</script>
 <script type="module">
 let createClient;
 try {
