@@ -346,6 +346,50 @@ aside{background:#fff;border-color:var(--line)}
       setBusy(button, false, 'Sign in');
     }
   }, true);
+  async function refreshStatisticsDirect() {
+    const button = byId('refreshStatisticsBtn');
+    const updated = byId('statisticsUpdated');
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if (!session?.access_token) { if (updated) updated.textContent = 'Your admin session is missing. Please sign out and sign in again.'; return; }
+    if (button) { button.disabled = true; button.textContent = 'Refreshing…'; }
+    if (updated) updated.textContent = 'Refreshing website statistics…';
+    const headers = { apikey: API_KEY, Authorization: 'Bearer ' + session.access_token, 'Accept-Profile': 'yso' };
+    const get = async (path) => {
+      const response = await fetch(PROJECT_URL + '/rest/v1/' + path, { headers });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || data.details || data.hint || 'Statistics request failed (' + response.status + ').');
+      return data;
+    };
+    try {
+      const [analytics, content, gallery, followers, reactions] = await Promise.all([
+        (async () => { const response = await fetch(PROJECT_URL + '/rest/v1/rpc/get_admin_analytics', { method:'POST', headers:{...headers,'Content-Type':'application/json','Content-Profile':'yso'}, body:'{}' }); const data=await response.json().catch(()=>({})); if(!response.ok) throw new Error(data.message || data.details || 'Analytics summary could not be loaded ('+response.status+').'); return data; })(),
+        get('content?select=id,title,status,content_type,summary,image_url&limit=2000'),
+        get('gallery?select=id,is_published,is_highlight,is_homepage_slide&limit=2000'),
+        get('followers?select=id&unsubscribed_at=is.null&limit=2000'),
+        get('reactions?select=target_key&limit=5000')
+      ]);
+      const set = (id, value) => { const el=byId(id); if(el) el.textContent=Number(value||0).toLocaleString(); };
+      set('detailVisitors', analytics.unique_visitors); set('detailViews', analytics.total_views);
+      set('detailTodayVisitors', analytics.today_visitors); set('detailTodayViews', analytics.today_views);
+      set('detailReactions', reactions.length); set('detailFollowers', followers.length);
+      set('detailGalleryTotal', gallery.length);
+      set('detailGalleryPublished', gallery.filter(x=>x.is_published).length);
+      set('detailGalleryHighlights', gallery.filter(x=>x.is_published&&x.is_highlight).length);
+      set('detailGallerySlides', gallery.filter(x=>x.is_published&&x.is_homepage_slide).length);
+      const bars=(id, entries)=>{const el=byId(id);if(!el)return;const max=Math.max(1,...entries.map(x=>x.value));el.innerHTML=entries.length?entries.map(x=>'<div class="analytics-bar-row"><span>'+x.label+'</span><div class="analytics-bar-track"><div class="analytics-bar-fill" style="width:'+Math.max(x.value?2:0,x.value/max*100)+'%"></div></div><strong>'+x.value.toLocaleString()+'</strong></div>').join(''):'<div class="empty">No data recorded yet.</div>';};
+      bars('statisticsStatusBars',['published','draft','archived'].map(k=>({label:k[0].toUpperCase()+k.slice(1),value:content.filter(x=>x.status===k).length})));
+      const types=[...new Set(content.map(x=>x.content_type).filter(Boolean))].sort();
+      bars('statisticsTypeBars',types.map(k=>({label:k,value:content.filter(x=>x.content_type===k).length})));
+      const counts=new Map(); reactions.forEach(x=>counts.set(x.target_key,(counts.get(x.target_key)||0)+1));
+      const posts=content.filter(x=>x.status==='published'&&['announcement','article','news','event','program'].includes(x.content_type));
+      const target=byId('statisticsReactionTable');
+      if(target) target.innerHTML=posts.length?'<table><thead><tr><th>Published post</th><th>Type</th><th>Reactions</th></tr></thead><tbody>'+posts.map(x=>{let key=x.image_url;try{if(key){const u=new URL(key,location.href);key='photo:'+u.origin+u.pathname;}else key='content:'+x.id;}catch{key='photo:'+String(key).split(/[?#]/)[0];}return '<tr><td><strong>'+String(x.title||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong></td><td>'+x.content_type+'</td><td>'+Number(counts.get(key)||0)+'</td></tr>';}).join('')+'</tbody></table>':'<div class="empty">No published posts to report yet.</div>';
+      if(updated) updated.textContent='Last refreshed: '+new Date().toLocaleString()+'. Visitor totals are supplied by the website analytics summary.';
+    } catch(error) { if(updated) updated.textContent='Could not load website statistics: '+(error.message||'Please try again.'); console.error('YSO statistics refresh failed',error); }
+    finally { if(button) { button.disabled=false; button.textContent='↻ Refresh statistics'; } }
+  }
+  document.addEventListener('click', event => { if(event.target?.closest?.('#refreshStatisticsBtn')) { event.preventDefault(); event.stopImmediatePropagation(); refreshStatisticsDirect(); } }, true);
+  document.addEventListener('yso:authenticated', () => { setTimeout(refreshStatisticsDirect, 0); });
   document.addEventListener('click', async event => {
     const button = event.target?.closest?.('#resetPasswordBtn');
     if (!button) return;
