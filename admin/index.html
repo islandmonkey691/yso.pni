@@ -346,6 +346,21 @@ aside{background:#fff;border-color:var(--line)}
       setBusy(button, false, 'Sign in');
     }
   }, true);
+  // Keep primary workspace navigation usable even if the optional dashboard module fails.
+  document.addEventListener('click', event => {
+    const nav = event.target?.closest?.('.navbtn[data-view]');
+    if (!nav) return;
+    const view = nav.dataset.view;
+    if (!view) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    document.querySelectorAll('.view').forEach(panel => panel.classList.add('hidden'));
+    const target = byId('view-' + view);
+    if (target) target.classList.remove('hidden');
+    document.querySelectorAll('.navbtn[data-view]').forEach(item => item.classList.toggle('active', item === nav));
+    const heading = byId('pageTitle');
+    if (heading) heading.textContent = nav.textContent.trim();
+  }, true);
   async function refreshStatisticsDirect() {
     const button = byId('refreshStatisticsBtn');
     const updated = byId('statisticsUpdated');
