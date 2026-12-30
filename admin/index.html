@@ -289,7 +289,35 @@ aside{background:#fff;border-color:var(--line)}
 <section id="view-settings" class="view hidden"><div class="page-head"><div><h1>Site settings</h1><p>Update contact information and social links stored for the website.</p></div></div><div class="panel"><form id="settingsForm" class="editor-grid"><div class="field"><label for="settingEmail">Public contact email</label><input id="settingEmail" type="email" placeholder="yso@example.org"></div><div class="field"><label for="settingPhone">Contact phone (optional)</label><input id="settingPhone" placeholder="Phone number"></div><div class="field"><label for="settingFacebook">Facebook URL</label><input id="settingFacebook" type="url" placeholder="https://facebook.com/…"></div><div class="field"><label for="settingInstagram">Instagram URL</label><input id="settingInstagram" type="url" placeholder="https://instagram.com/…"></div><div class="field fullrow"><label for="settingHomeHeadline">Homepage headline</label><textarea id="settingHomeHeadline" rows="3" placeholder="One community.\nMany voices.\nA brighter future."></textarea></div><div class="field fullrow"><label for="settingHomeIntro">Homepage introduction</label><textarea id="settingHomeIntro"></textarea></div><div class="field"><label for="settingTagline">Homepage tagline</label><input id="settingTagline" placeholder="LEAD TODAY. SHAPE TOMORROW."></div><div class="field fullrow"><label for="settingAbout">Short website introduction</label><textarea id="settingAbout"></textarea></div><div class="field fullrow"><button class="btn primary">Save site settings</button><span id="settingsNotice" class="muted"></span></div></form></div></section>
 </main></div></div>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.120.0';
+let createClient;
+try {
+  ({ createClient } = await import('https://esm.sh/@supabase/supabase-js@2.121.0?bundle'));
+} catch (moduleError) {
+  const loadSdkScript = src => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load ' + src));
+    document.head.appendChild(script);
+  });
+  try {
+    await loadSdkScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  } catch (cdnError) {
+    try { await loadSdkScript('https://unpkg.com/@supabase/supabase-js@2'); }
+    catch (fallbackError) {
+      const message = 'The secure sign-in service could not load. Please check your internet connection and reload this page.';
+      const notice = document.getElementById('loginNotice');
+      if (notice) { notice.textContent = message; notice.className = 'notice error'; }
+      console.error('YSO admin SDK loading failed', moduleError, cdnError, fallbackError);
+    }
+  }
+  createClient = window.supabase?.createClient;
+}
+if (typeof createClient !== 'function') {
+  const notice = document.getElementById('loginNotice');
+  if (notice) { notice.textContent = 'The secure sign-in service could not load. Please reload the page or try again later.'; notice.className = 'notice error'; }
+  throw new Error('Supabase SDK unavailable; admin event handlers were not initialized.');
+}
 const SUPABASE_URL='https://jreplsddaliwvrebkdwc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
