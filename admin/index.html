@@ -329,7 +329,7 @@ aside{background:#fff;border-color:var(--line)}
       const session = { ...data, expires_at: Math.floor(Date.now() / 1000) + expiresIn };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
       show('Sign-in successful. Opening your YSO dashboard…');
-      location.reload();
+      location.replace(location.pathname + '?signed_in=' + Date.now());
     } catch (error) {
       show(error?.message || 'Could not sign in. Please try again.', true);
       setBusy(button, false, 'Sign in');
@@ -395,7 +395,7 @@ if (typeof createClient !== 'function') {
 const SUPABASE_URL='https://jreplsddaliwvrebkdwc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XzWuGkbwUjkILad3B2kaGg_bs6_4yYB';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
-const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{db:{schema:'yso'},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{db:{schema:'yso'},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'sb-jreplsddaliwvrebkdwc-auth-token'}});
 const $=id=>document.getElementById(id);
 let currentItems=[],currentGalleryItems=[],currentView='statistics',activeActivityCategory='',currentReactionCounts=new Map(),totalReactionCount=0,recoveryMode=new URLSearchParams(location.hash.slice(1)).get('type')==='recovery';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
