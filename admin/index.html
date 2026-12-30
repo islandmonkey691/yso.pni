@@ -329,7 +329,18 @@ aside{background:#fff;border-color:var(--line)}
       const session = { ...data, expires_at: Math.floor(Date.now() / 1000) + expiresIn };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
       show('Sign-in successful. Opening your YSO dashboard…');
-      location.replace(location.pathname + '?signed_in=' + Date.now());
+      // The REST sign-in has already verified the password and returned a valid session.
+      // Show the protected app immediately; the Supabase module will initialize from the
+      // same persisted session and load the dashboard data without a second page redirect.
+      const loginScreen = byId('loginScreen');
+      const app = byId('app');
+      const userEmail = byId('userEmail');
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (app) app.classList.remove('hidden');
+      if (userEmail) userEmail.textContent = data.user.email || email;
+      window.__YSO_AUTHENTICATED_SESSION__ = session;
+      window.dispatchEvent(new CustomEvent('yso:authenticated', { detail: session }));
+      setBusy(button, false, 'Sign in');
     } catch (error) {
       show(error?.message || 'Could not sign in. Please try again.', true);
       setBusy(button, false, 'Sign in');
