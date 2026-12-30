@@ -346,6 +346,22 @@ aside{background:#fff;border-color:var(--line)}
       setBusy(button, false, 'Sign in');
     }
   }, true);
+  // Restore the previously verified administrator session before the dashboard module starts.
+  (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (!saved?.access_token || !saved?.user || String(saved.user.email || '').toLowerCase() !== ADMIN_EMAIL) return;
+      const loginScreen = byId('loginScreen');
+      const app = byId('app');
+      const userEmail = byId('userEmail');
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (app) app.classList.remove('hidden');
+      if (userEmail) userEmail.textContent = saved.user.email;
+      window.__YSO_AUTHENTICATED_SESSION__ = saved;
+    } catch (error) {
+      console.warn('Could not restore saved YSO admin session', error);
+    }
+  })();
   // Keep primary workspace navigation usable even if the optional dashboard module fails.
   document.addEventListener('click', event => {
     const nav = event.target?.closest?.('.navbtn[data-view]');
